@@ -6,7 +6,7 @@
     <title>Our Team</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
-  </head>
+</head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
@@ -23,7 +23,7 @@
       <div class="navbar-nav">
         <a class="nav-link active" aria-current="page" href="index.php">Landing Page</a>
         <a class="nav-link" href="project.php">About the Project</a>
-        <a class="nav-link" href="index.php">Home page</a>
+        <a class="nav-link" href="team.php">About Us</a>
         
       </div>
     </div>
@@ -33,7 +33,7 @@
 <div class = 'container mt-5'>
 
   <h1 class="text-center mb-4">About us</h1>
-  
+
   <section class="mb-5">
     <h2 class = 'h4'>Justin Moore</h2>
     <p> Justin is a senior at Indiana University. Justin believes students could benefit greatly from joining clubs.</p>
