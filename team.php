@@ -30,19 +30,29 @@
   </div>
 </nav>
 
-<h1>About us</h1>
-<break></break>
-<h2>Justin Moore</h2>
-<p> Justin is a senior at Indiana University. Justin believes students could benefit greatly from joining clubs.</p>
-<break></break>
-<h2>Eli Carter </h2>
-<p> Eli Carter is a senior at Indiana University. Eli believes students should have access to every opportunity to join clubs.</p> 
-<break></break>
-<h2>Michael Manning</h2>
-<p>Michael Manning is a senior at Indiana University. Michael believes students should easily join clubs of their interest.</p>
-<break></break>
-<h2>Joey Sacco </h2>
-<p>Joey Sacco is a senior at Indiana University. Joey believes college students can benefit from joining clubs.</p>
+<div class = 'container mt-5'>
+
+  <h1 class="text-center mb-4">About us</h1>
+  
+  <section class="mb-5">
+    <h2 class = 'h4'>Justin Moore</h2>
+    <p> Justin is a senior at Indiana University. Justin believes students could benefit greatly from joining clubs.</p>
+  </section>
+
+  <section class="mb-5">
+    <h2 class = 'h4'>Eli Carter </h2>
+    <p> Eli Carter is a senior at Indiana University. Eli believes students should have access to every opportunity to join clubs.</p> 
+  </section>
+
+  <section class="mb-5">
+    <h2 class = 'h4'>Michael Manning</h2>
+    <p>Michael Manning is a senior at Indiana University. Michael believes students should easily join clubs of their interest.</p>
+  </section>
+
+  <section class="mb-5">
+    <h2 class = 'h4'>Joey Sacco </h2>
+    <p>Joey Sacco is a senior at Indiana University. Joey believes college students can benefit from joining clubs.</p>
+  </section>
 
 <script src="js/site.js"></script>
 </body>
