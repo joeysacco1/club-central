@@ -29,7 +29,20 @@
     </div>
   </div>
 </nav>
+    
+ <div class="container mt-5">
+      <h1 class="text-center mb-4">Welcome to CLub Central!</h1>
 
+      <section class="mb-5">
+        <h2 class="h4">What is club central?</h2>
+        <p>Club Central is a website that will offer current solutions for finding, joining, and managing clubs and organizations are difficult to use. </p>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="h4">Project Goals</h2>
+        <p>Our goal for this platform is to streamline all aspects of club management into one easy-to-use system. Here anyone from a student to club president can join, view, invite, and do all things CLUB at Indiana University - Bloomington</p>
+      </section>
+   
 <script src="js/site.js"></script>
 </body>
 </html>
