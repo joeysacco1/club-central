@@ -32,7 +32,7 @@
 
 <h1>About us</h1>
 <break></break>
-<h2>Justin Moore</h>
+<h2>Justin Moore</h1>
 <p> Justin is a senior at Indiana University. Justin believes students could benefit greatly from joining clubs.</p>
 <break></break>
 <h2>Eli Carter </h2>
