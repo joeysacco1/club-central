@@ -63,5 +63,5 @@
       </section>
 
 <script src="js/site.js"></script>
-</body>
+    </body>
 </html>
