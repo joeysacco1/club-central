@@ -29,7 +29,7 @@
     </div>
   </div>
 </nav>
-<div class="container mt-5">
+  <div class="container mt-5">
       <h1 class="text-center mb-4">About the Project</h1>
 
       <section class="mb-5">
