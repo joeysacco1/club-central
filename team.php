@@ -9,18 +9,18 @@
   </head>
   <body>
     <h1>About us</h1>
-    <bk></bk>
+    <break></break
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <h2>Justin Moore</h2>
     <p> Justin is a senior at Indiana University. Justin believes students could benefit greatly from joining clubs.</p>
-    <bk></bk>
+    <break></break>
     <h2>Eli Carter </h2>
     <p> Eli Carter is a senior at Indiana University. Eli believes students should have access to every opportunity to join clubs.</p> 
-    <bk></bk>
+    <break></break>
     <h2>Michael Manning</h2>
     <p>Michael Manning is a senior at Indiana University. Michael believes students should easily join clubs of their interest.</p>
-    <bk></bk>
+    <break></break>
     <h2>Joey Sacco </h2>
     <p>Joey Sacco is a senior at Indiana University. Joey believes college students can benefit from joining clubs.</p>
 
