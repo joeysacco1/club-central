@@ -38,6 +38,21 @@ CREATE TABLE event (
     event_location varchar(20)
 );
 
+CREATE TABLE rsvp (
+    rsvp_id INT PRIMARY KEY AUTO_INCREMENT,
+    event_id INT NOT NULL,
+    users_id INT NOT NULL,
+    rsvp_status VARCHAR(10) NOT NULL,
+    FOREIGN KEY (event_id) REFERENCES event(event_id),
+    FOREIGN KEY (users_id) REFERENCES users(users_id)
+);
+
+CREATE TABLE calendar (
+    calendar_id INT PRIMARY KEY AUTO_INCREMENT,
+    event_id INT NOT NULL,
+    event_datetime DATETIME NOT NULL,
+    FOREIGN KEY (event_id) REFERENCES event(event_id)
+);
 
 -- Example data created using generative AI in the users table 
 INSERT INTO users (users_name, users_email, users_password)
@@ -99,6 +114,7 @@ VALUES ("Ski Club Recruitment", "Come learn more about what Ski Club offers.", 2
 ("Cooking Club Recruitment", "Come learn more about what Cooking Club offers.", 2025-03-04, "Ballantine"),
 ("Art Club Recruitment", "Come learn more about what Art Club offers.", 2025-03-18, "IMU"),
 ("Football Club Recruitment", "Come learn more about what Football Club offers.", 2025-04-07, "IMU");
+
 
 
 
