@@ -20,6 +20,24 @@ CREATE TABLE user_interests (
     FOREIGN KEY (interests_id) REFERENCES interests(interests_id)
 );
 
+CREATE TABLE clubs (
+    club_id INT PRIMARY KEY AUTO_INCREMENT,
+    club_name VARCHAR(30),
+    description VARCHAR(250),
+    club_email VARCHAR(50),
+    club_phone VARCHAR(20) NOT NULL,
+    club_president VARCHAR(25)
+);
+
+CREATE TABLE event (
+    event_id INT PRIMARY KEY AUTO_INCREMENT,
+    club_id INT FOREIGN KEY REFERENCES clubs(club_id),
+    event_name VARCHAR(20),
+    event_description VARCHAR(250),
+    event_date DATE,
+    event_location varchar(20)
+);
+
 
 -- Example data created using generative AI in the users table 
 INSERT INTO users (users_name, users_email, users_password)
