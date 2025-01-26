@@ -115,7 +115,31 @@ VALUES ("Ski Club Recruitment", "Come learn more about what Ski Club offers.", 2
 ("Art Club Recruitment", "Come learn more about what Art Club offers.", 2025-03-18, "IMU"),
 ("Football Club Recruitment", "Come learn more about what Football Club offers.", 2025-04-07, "IMU");
 
+INSERT INTO rsvp (event_id, users_id, rsvp_status)
+VALUES 
+(1, 1, 'Attending'), 
+(1, 2, 'Not Attending'), 
+(2, 3, 'Attending'), 
+(3, 4, 'Interested'),
+(4, 5, 'Attending'), 
+(5, 6, 'Not Attending'), 
+(6, 7, 'Attending'), 
+(7, 8, 'Interested'),
+(8, 9, 'Attending'), 
+(9, 10, 'Not Attending');
 
+INSERT INTO calendar (event_id, event_datetime)
+VALUES 
+(1, '2025-03-26 10:00:00'), 
+(2, '2025-03-10 14:00:00'), 
+(3, '2025-03-14 16:00:00'), 
+(4, '2025-04-06 18:00:00'),
+(5, '2025-03-07 12:00:00'), 
+(6, '2025-04-18 15:00:00'), 
+(7, '2025-03-29 13:00:00'), 
+(8, '2025-03-04 11:00:00'),
+(9, '2025-03-18 17:00:00'), 
+(10, '2025-04-07 09:00:00');
 
 
   
