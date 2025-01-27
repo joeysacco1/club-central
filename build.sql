@@ -121,12 +121,12 @@ VALUES ("Ski Club", "A club for those who love to ski.", "Skiclub@iu.edu", "6304
 ("Chess Club", "A club for those who love to play chess.", "Chessclub@iu.edu", "6304995858", "Samantha Jones"),
 ("Boxing Club", "A club for those who love to box.", "Boxingclub@iu.edu", "6305005959", "George Smith"),
 ("Guitar Club", "A club for those who love to play the guitar.", "Guitarclub@iu.edu", "6305116000", "Paul Harold"),
-("Lifting Club", "A club for those who love to life.", "Liftingclub@iu.edu", "6305126050", "Arnold Piazza"),
+("Lifting Club", "A club for those who love to lift.", "Liftingclub@iu.edu", "6305126050", "Arnold Piazza"),
 ("Math Club", "A club for those who love math.", "Mathclub@iu.edu", "6305226250", "Emma Hurts"),
 ("Golf Club", "A club for those who love to golf.", "Golfclub@iu.edu", "6305556757", "Jack Woods"),
 ("Cooking Club", "A club for those who love to cook.", "Cookingclub@iu.edu", "6306007000", "Andrew Ramsey"),
 ("Art Club", "A club for those who love art.", "Artclub@iu.edu", "6307508000", "Sarah Lisa"),
-("Football Club", "A club for those who love footbal.", "Footballclub@iu.edu", "6305126111", "Ben Johnson");
+("Football Club", "A club for those who love football.", "Footballclub@iu.edu", "6305126111", "Ben Johnson");
 
 INSERT INTO event (event_name, event_description, event_date, event_location)
 VALUES ("Ski Club Recruitment", "Come learn more about what Ski Club offers.", 2025-03-26, "IMU"),
