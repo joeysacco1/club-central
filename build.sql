@@ -61,6 +61,13 @@ CREATE TABLE membership (
     membership_end DATE
 );
 
+INSERT INTO membership (membership_status, membership_start, membership_end)
+VALUES ('Active', '2025-01-01', '2026-01-01'),
+('Inactive', '2024-05-15', '2024-11-15'),
+('Pending', '2025-03-01', NULL),
+('Active', '2025-06-01', '2026-06-01'),
+('Expired', '2023-01-01', '2023-12-31');
+
 
 -- Example data created using generative AI in the users table 
 INSERT INTO users (users_name, users_email, users_password)
