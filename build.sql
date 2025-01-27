@@ -54,6 +54,14 @@ CREATE TABLE calendar (
     FOREIGN KEY (event_id) REFERENCES event(event_id)
 );
 
+CREATE TABLE membership (
+    membership_id INT AUTO_INCREMENT PRIMARY KEY,
+    membership_status VARCHAR(50) NOT NULL,
+    membership_start DATE NOT NULL,
+    membership_end DATE
+);
+
+
 -- Example data created using generative AI in the users table 
 INSERT INTO users (users_name, users_email, users_password)
 Values ('John Doe', 'johndoe@example.com', 'password123'),
