@@ -59,6 +59,7 @@ CREATE TABLE membership (
     membership_status VARCHAR(50) NOT NULL,
     membership_start DATE NOT NULL,
     membership_end DATE
+    FOREIGN KEY (users_id) REFERENCES users(users_id)
 );
 
 INSERT INTO membership (membership_status, membership_start, membership_end)
