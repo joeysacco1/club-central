@@ -20,6 +20,65 @@ CREATE TABLE user_interests (
     FOREIGN KEY (interests_id) REFERENCES interests(interests_id)
 );
 
+CREATE TABLE clubs (
+    club_id INT PRIMARY KEY AUTO_INCREMENT,
+    club_name VARCHAR(30),
+    description VARCHAR(250),
+    club_email VARCHAR(50),
+    club_phone VARCHAR(20) NOT NULL,
+    club_president VARCHAR(25)
+);
+
+CREATE TABLE event (
+    event_id INT PRIMARY KEY AUTO_INCREMENT,
+    club_id INT FOREIGN KEY REFERENCES clubs(club_id),
+    event_name VARCHAR(20),
+    event_description VARCHAR(250),
+    event_date DATE,
+    event_location varchar(20)
+);
+
+CREATE TABLE rsvp (
+    rsvp_id INT PRIMARY KEY AUTO_INCREMENT,
+    event_id INT NOT NULL,
+    users_id INT NOT NULL,
+    rsvp_status VARCHAR(10) NOT NULL,
+    FOREIGN KEY (event_id) REFERENCES event(event_id),
+    FOREIGN KEY (users_id) REFERENCES users(users_id)
+);
+
+CREATE TABLE calendar (
+    calendar_id INT PRIMARY KEY AUTO_INCREMENT,
+    event_id INT NOT NULL,
+    event_datetime DATETIME NOT NULL,
+    FOREIGN KEY (event_id) REFERENCES event(event_id)
+);
+
+CREATE TABLE membership (
+    membership_id INT AUTO_INCREMENT PRIMARY KEY,
+    membership_status VARCHAR(50) NOT NULL,
+    membership_start DATE NOT NULL,
+    membership_end DATE
+    FOREIGN KEY (users_id) REFERENCES users(users_id)
+);
+
+INSERT INTO membership (membership_status, membership_start, membership_end)
+VALUES ('Active', '2025-01-01', '2026-01-01'),
+('Inactive', '2024-05-15', '2024-11-15'),
+('Pending', '2025-03-01', NULL),
+('Active', '2025-06-01', '2026-06-01'),
+('Expired', '2023-01-01', '2023-12-31'),
+('Active', '2024-07-01', '2025-07-01'),
+('Inactive', '2023-08-15', '2024-02-15'),
+('Pending', '2025-02-01', NULL),
+('Expired', '2022-05-01', '2022-12-31'),
+('Active', '2024-12-01', '2025-12-01'),
+('Inactive', '2024-03-01', '2024-09-01'),
+('Active', '2025-10-01', '2026-10-01'),
+('Expired', '2023-10-01', '2024-10-01'),
+('Pending', '2025-07-01', NULL),
+('Active', '2025-04-01', '2026-04-01');
+
 
 -- Example data created using generative AI in the users table 
 INSERT INTO users (users_name, users_email, users_password)
@@ -57,6 +116,58 @@ Values (1, 2), (1, 5), (1, 7), (1, 3),
 (8, 7), (8, 9), (8, 10),(8, 5),
 (9, 2), (9, 4), (9, 6),(9, 3),
 (10, 1), (10, 5), (10, 8),(10, 6), (10, 9);
+
+INSERT INTO clubs (club_name, description, club_email, club_phone, club_president) 
+VALUES ("Ski Club", "A club for those who love to ski.", "Skiclub@iu.edu", "6304885757", "John Smith"),
+("Chess Club", "A club for those who love to play chess.", "Chessclub@iu.edu", "6304995858", "Samantha Jones"),
+("Boxing Club", "A club for those who love to box.", "Boxingclub@iu.edu", "6305005959", "George Smith"),
+("Guitar Club", "A club for those who love to play the guitar.", "Guitarclub@iu.edu", "6305116000", "Paul Harold"),
+("Lifting Club", "A club for those who love to lift.", "Liftingclub@iu.edu", "6305126050", "Arnold Piazza"),
+("Math Club", "A club for those who love math.", "Mathclub@iu.edu", "6305226250", "Emma Hurts"),
+("Golf Club", "A club for those who love to golf.", "Golfclub@iu.edu", "6305556757", "Jack Woods"),
+("Cooking Club", "A club for those who love to cook.", "Cookingclub@iu.edu", "6306007000", "Andrew Ramsey"),
+("Art Club", "A club for those who love art.", "Artclub@iu.edu", "6307508000", "Sarah Lisa"),
+("Football Club", "A club for those who love football.", "Footballclub@iu.edu", "6305126111", "Ben Johnson");
+
+INSERT INTO event (event_name, event_description, event_date, event_location)
+VALUES ("Ski Club Recruitment", "Come learn more about what Ski Club offers.", 2025-03-26, "IMU"),
+("Chess Club Recruitment", "Come learn more about what Chess Club offers.", 2025-03-10, "Ballantine"),
+("Boxing Club Recruitment", "Come learn more about what Boxing Club offers.", 2025-03-14, "SRSC"),
+("Guitar Club Recruitment", "Come learn more about what Guitar Club offers.", 2025-04-06, "Jacobs"),
+("Lifting Club Recruitment", "Come learn more about what Lifting Club offers.", 2025-03-07, "SRSC"),
+("Math Club Recruitment", "Come learn more about what Math Club offers.", 2025-04-18, "Ballantine"),
+("Golf Club Recruitment", "Come learn more about what Golf Club offers.", 2025-03-29, "Fieldhouse"),
+("Cooking Club Recruitment", "Come learn more about what Cooking Club offers.", 2025-03-04, "Ballantine"),
+("Art Club Recruitment", "Come learn more about what Art Club offers.", 2025-03-18, "IMU"),
+("Football Club Recruitment", "Come learn more about what Football Club offers.", 2025-04-07, "IMU");
+
+INSERT INTO rsvp (event_id, users_id, rsvp_status)
+VALUES 
+(1, 1, 'Attending'), 
+(1, 2, 'Not Attending'), 
+(2, 3, 'Attending'), 
+(3, 4, 'Interested'),
+(4, 5, 'Attending'), 
+(5, 6, 'Not Attending'), 
+(6, 7, 'Attending'), 
+(7, 8, 'Interested'),
+(8, 9, 'Attending'), 
+(9, 10, 'Not Attending');
+
+INSERT INTO calendar (event_id, event_datetime)
+VALUES 
+(1, '2025-03-26 10:00:00'), 
+(2, '2025-03-10 14:00:00'), 
+(3, '2025-03-14 16:00:00'), 
+(4, '2025-04-06 18:00:00'),
+(5, '2025-03-07 12:00:00'), 
+(6, '2025-04-18 15:00:00'), 
+(7, '2025-03-29 13:00:00'), 
+(8, '2025-03-04 11:00:00'),
+(9, '2025-03-18 17:00:00'), 
+(10, '2025-04-07 09:00:00');
+
+
   
 
 
