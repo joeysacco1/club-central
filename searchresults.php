@@ -64,7 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     th, td {
       text-align: center;
-      font-size: 10px;
+      font-size: 12px;
       border: solid;
   }
     th {
