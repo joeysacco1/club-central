@@ -53,17 +53,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <title>Search Results</title>
 </head>
 
-<section class="mb-5">
+<section class="middle">
 <h2>Here are your search results!</h2>
 <table border="1">
   <style>
     table {
       width: 75%;
-      height: 500px;
+      height: 400px;
     }
     th, td {
       text-align: center;
-      font-size: 16px;
+      font-size: 14px;
       border: solid;
   }
     th {
