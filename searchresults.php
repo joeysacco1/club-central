@@ -1,4 +1,5 @@
 <?php
+
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
 if (!$con) {
@@ -8,7 +9,7 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["search"];
 
-  $query = $conn->prepare("SELECT * FROM clubs where club_name = Boxing Club");
+  $query = $conn->prepare("SELECT * FROM clubs where club_name = ?");
   $query->bind_param("s", $searchresults);
   $query->execute();
   $result = $stmt->get_results();
@@ -52,40 +53,40 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <title>Search Results</title>
 </head>
 
-  <h2>Here are your search results!</h2>
-  <table border="1">
-    <style>
-      table {
-        width: 50%;
-        height: 300px;
-      }
-      th, td {
-        text-align: center;
-        font-size: 14px;
-        border: solid;
+<h2>Here are your search results!</h2>
+<table border="1">
+  <style>
+    table {
+      width: 50%;
+      height: 300px;
     }
-      th {
-        background-color: #FFA500;
-      }
-    </style>
-    <tr>
-      <th>Club Name</th>
-      <th>Description</th>
-      <th>Club Email</th>
-      <th>Club Phone</th>
-      <th>Club President</th>
-    </tr>
+    th, td {
+      text-align: center;
+      font-size: 14px;
+      border: solid;
+  }
+    th {
+      background-color: #FFA500;
+    }
+  </style>
+  <tr>
+    <th>Club Name</th>
+    <th>Description</th>
+    <th>Club Email</th>
+    <th>Club Phone</th>
+    <th>Club President</th>
+  </tr>
 
-    <?php foreach($result as $row): ?>
-      <tr>
-        <td class = 'td'><?php echo $row['club_name'] ?></td>
-        <td class = 'td'><?php echo $row['description'] ?></td>
-        <td class = 'td'><?php echo $row['club_email'] ?></td>
-        <td class = 'td'><?php echo $row['club_phone'] ?></td>
-        <td class = 'td'><?php echo $row['club_president'] ?></td>
-      </tr>
-    <?php endforeach ?>                                                                                            
-</table>
+  <?php foreach($result as $row): ?>
+    <tr>
+      <td class = 'td'><?php echo $row['club_name'] ?></td>
+      <td class = 'td'><?php echo $row['description'] ?></td>
+      <td class = 'td'><?php echo $row['club_email'] ?></td>
+      <td class = 'td'><?php echo $row['club_phone'] ?></td>
+      <td class = 'td'><?php echo $row['club_president'] ?></td>
+    </tr>
+  <?php endforeach ?> 
+</table>                                                                                           </table>
 
 <a href="search.php">
   <button>Go Back</button>
