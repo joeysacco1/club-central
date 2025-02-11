@@ -53,16 +53,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <title>Search Results</title>
 </head>
 
+<section class="mb-5">
 <h2>Here are your search results!</h2>
 <table border="1">
   <style>
     table {
-      width: 50%;
-      height: 300px;
+      width: 75%;
+      height: 500px;
     }
     th, td {
       text-align: center;
-      font-size: 14px;
+      font-size: 16px;
       border: solid;
   }
     th {
@@ -86,7 +87,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_president'] ?></td>
     </tr>
   <?php } ?> 
-</table>                                                                                           </table>
+</table>   
+</section>                                                                                        </table>
 
 <a href="search.php">
   <button>Go Back</button>
