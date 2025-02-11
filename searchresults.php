@@ -53,8 +53,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <title>Search Results</title>
 </head>
 
-<section class="middle">
-<h2>Here are your search results!</h2>
+<div class = 'container mt-5'>
+  <section class="middle">
+  <h2 class = "text-center mb-4">Here are your search results!</h2>
 <table border="1">
   <style>
     table {
@@ -88,7 +89,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </tr>
   <?php } ?> 
 </table>   
-</section>                                                                                        </table>
+  </section>     
+</div>                                                                                   </table>
 
 <a href="search.php">
   <button>Go Back</button>
