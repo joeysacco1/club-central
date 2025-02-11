@@ -51,12 +51,12 @@ $data = $result->fetch_all(MYSQLI_ASSOC);
 <table border="1">
   <style>
     table {
-      width: 100%;
-      height: 750px;
+      width: 50%;
+      height: 300px;
     }
     th, td {
       text-align: center;
-      font-size: 22px;
+      font-size: 14px;
       border: solid;
     }
     th {
