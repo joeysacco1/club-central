@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
-    <h1>Search for a Club</h1>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
+
   <div class="container-fluid">
     <a class="navbar-brand" href="#">Club Central</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,16 +31,56 @@
   </div>
 </nav>
   <div class="container mt-5">
-      <h1 class="text-center mb-4">Search for a Club</h1>
+      <h1 class="text-center mb-4">Search</h1>
 
       <section class="mb-5">
-        <p>Enter the type of club you are looking for. Ex. Boxing, Cooking, Chess, etc.</p>
-        <form action = "/search" method = "get">
+        <p>Enter the type of club you are looking for. Some example entrys would be: Boxing, Cooking, Chess, etc.</p>
+        <form action = "search.php" method = "GET">
           <label for="search">Search:</label>
           <input type = "text" id="search" name="query" placeholder="Enter the club you are looking for">
           <button type ="submit">Enter</button>
         </form>
       </section>
+
+<?php 
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
+$result = mysqli_query($con, "SELECT * FROM clubs where club_name = Boxing Club");
+$data = $result->fetch_all(MYSQLI_ASSOC);
+?>
+
+<table border="1">
+  <style>
+    table {
+      width: 100%;
+      height: 750px;
+    }
+    th, td {
+      text-align: center;
+      font-size: 22px;
+      border: solid;
+    }
+    th {
+      background-color: #FFA500;
+    }
+  </style>
+  <tr>
+    <th>Club Name</th>
+    <th>Description</th>
+    <th>Club Email</th>
+    <th>Club Phone</th>
+    <th>Club President</th>
+  </tr>
+
+  <?php foreach($data as $row): ?>
+    <tr>
+      <td class = 'td'><?php echo $row['club_name'] ?></td>
+      <td class = 'td'><?php echo $row['description'] ?></td>
+      <td class = 'td'><?php echo $row['club_email'] ?></td>
+      <td class = 'td'><?php echo $row['club_phone'] ?></td>
+      <td class = 'td'><?php echo $row['club_president'] ?></td>
+    </tr>
+<?php endforeach ?>                                                                                            
+</table>
 <script src="js/site.js"></script>
-    </body>
+</body>
 </html>
