@@ -59,8 +59,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <table border="1">
   <style>
     table {
-      width: 75%;
-      height: 400px;
+      width: 100%;
+      height: 300px;
     }
     th, td {
       text-align: center;
