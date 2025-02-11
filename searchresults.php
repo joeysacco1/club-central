@@ -1,6 +1,6 @@
 <<?php 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
-$result = mysqli_query($con, "SELECT * FROM clubs where club_name = Boxing Club");
+$result = mysqli_query($con, "SELECT * FROM clubs where club_name = ?");
 $data = $result->fetch_all(MYSQLI_ASSOC);
 ?>
 
@@ -43,6 +43,6 @@ $data = $result->fetch_all(MYSQLI_ASSOC);
         <td class = 'td'><?php echo $row['club_president'] ?></td>
       </tr>
     <?php endforeach ?>                                                                                            
-  </table>
+</table>
 </body>
 </html>
