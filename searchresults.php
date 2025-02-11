@@ -60,11 +60,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <style>
     table {
       width: 100%;
-      height: 200px;
+      height: 150px;
     }
     th, td {
       text-align: center;
-      font-size: 12px;
+      font-size: 10px;
       border: solid;
   }
     th {
