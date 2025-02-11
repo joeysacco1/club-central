@@ -40,9 +40,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
         <a class="nav-link active" aria-current="page" href="index.php">Landing Page</a>
+        <a class="nav-link" href="search.php">Search</a>
         <a class="nav-link" href="project.php">About the Project</a>
         <a class="nav-link" href="team.php">About Us</a>
-        <a class="nav-link" href="search.php">Search</a>
         
       </div>
     </div>
