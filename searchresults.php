@@ -1,9 +1,26 @@
+<?php
+$conn = new mysqli("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
+
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  $searchresults = $_POST['search'];
+
+  $query = $conn->prepare("SELECT * FROM clubs where club_name = ?");
+  $query->bind_param("s", $searchresults);
+  $query->execute();
+  $result = $stmt->get_results();
+}
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Our Team</title>
+    <title>Search Results</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
   </head>
@@ -30,12 +47,6 @@
     </div>
   </div>
 </nav>
-
-<?php 
-$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
-$result = mysqli_query($con, "SELECT * FROM clubs where club_name = ?");
-$data = $result->fetch_all(MYSQLI_ASSOC);
-?>
 
 <head>
   <title>Search Results</title>
@@ -65,7 +76,7 @@ $data = $result->fetch_all(MYSQLI_ASSOC);
       <th>Club President</th>
     </tr>
 
-    <?php foreach($data as $row): ?>
+    <?php foreach($result as $row): ?>
       <tr>
         <td class = 'td'><?php echo $row['club_name'] ?></td>
         <td class = 'td'><?php echo $row['description'] ?></td>
@@ -75,8 +86,11 @@ $data = $result->fetch_all(MYSQLI_ASSOC);
       </tr>
     <?php endforeach ?>                                                                                            
 </table>
+
 <a href="search.php">
   <button>Go Back</button>
 </a>
+
 </body>
 </html>
+
