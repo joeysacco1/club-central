@@ -71,15 +71,15 @@ $data = $result->fetch_all(MYSQLI_ASSOC);
     <th>Club President</th>
   </tr>
 
-<?php foreach($data as $row): ?>
-  <tr>
-    <td class = 'td'><?php echo $row['club_name'] ?></td>
-    <td class = 'td'><?php echo $row['description'] ?></td>
-    <td class = 'td'><?php echo $row['club_email'] ?></td>
-    <td class = 'td'><?php echo $row['club_phone'] ?></td>
-    <td class = 'td'><?php echo $row['club_president'] ?></td>
-  </tr>
-<?php endforeach ?>                                                                                            
+  <?php foreach($data as $row): ?>
+    <tr>
+      <td class = 'td'><?php echo $row['club_name'] ?></td>
+      <td class = 'td'><?php echo $row['description'] ?></td>
+      <td class = 'td'><?php echo $row['club_email'] ?></td>
+      <td class = 'td'><?php echo $row['club_phone'] ?></td>
+      <td class = 'td'><?php echo $row['club_president'] ?></td>
+    </tr>
+  <?php endforeach ?>                                                                                            
 </table>
 
 <script src="js/site.js"></script>
