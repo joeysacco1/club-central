@@ -37,7 +37,7 @@
         <p>Enter the type of club you are looking for. Some example entrys would be: Boxing, Cooking, Chess, etc.</p>
         <form action = "searchresults.php" method = "POST">
           <label for="search">Search:</label>
-          <input type = "text" id="search" name="search" placeholder="Enter the club you are looking for">
+          <input type = "text" name="search" id="search" placeholder="Enter the club you are looking for">
           <button type ="submit">Enter</button>
         </form>
       </section>

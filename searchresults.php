@@ -9,7 +9,7 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["search"];
 
-  $query = $conn->prepare("SELECT * FROM clubs where club_name = ?");
+  $query = $con->prepare("SELECT * FROM clubs where club_name = ?");
   $query->bind_param("s", $searchresults);
   $query->execute();
   $result = $query->get_result();
