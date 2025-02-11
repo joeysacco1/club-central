@@ -1,14 +1,14 @@
 <?php
-$conn = new mysqli("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
-if ($conn->connect_error) {
-  die("Connection failed: " . $conn->connect_error);
+if (!$con) {
+  die("Connection failed: " . mysqli_connect_error());
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["search"];
 
-  $query = $conn->prepare("SELECT * FROM clubs where club_name = ?");
+  $query = $conn->prepare("SELECT * FROM clubs where club_name = Boxing Club");
   $query->bind_param("s", $searchresults);
   $query->execute();
   $result = $stmt->get_results();
