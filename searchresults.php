@@ -6,7 +6,7 @@ if ($conn->connect_error) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $searchresults = $_POST['search'];
+  $searchresults = $_POST["search"];
 
   $query = $conn->prepare("SELECT * FROM clubs where club_name = ?");
   $query->bind_param("s", $searchresults);
