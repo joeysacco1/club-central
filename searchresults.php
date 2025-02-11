@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $query = $conn->prepare("SELECT * FROM clubs where club_name = ?");
   $query->bind_param("s", $searchresults);
   $query->execute();
-  $result = $stmt->get_results();
+  $result = $query->get_results();
 }
 ?>
 
