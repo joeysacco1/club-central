@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $query = $conn->prepare("SELECT * FROM clubs where club_name = ?");
   $query->bind_param("s", $searchresults);
   $query->execute();
-  $result = $query->get_results();
+  $result = $query->get_result();
 }
 ?>
 
@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <th>Club President</th>
   </tr>
 
-  <?php foreach($result as $row): ?>
+  <?php while($row = $result->fetch_assoc()) { ?>
     <tr>
       <td class = 'td'><?php echo $row['club_name'] ?></td>
       <td class = 'td'><?php echo $row['description'] ?></td>
@@ -85,7 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
     </tr>
-  <?php endforeach ?> 
+  <?php } ?> 
 </table>                                                                                           </table>
 
 <a href="search.php">
@@ -94,4 +94,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 </body>
 </html>
+
+<?php $conn->close(); ?>
 
