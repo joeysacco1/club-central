@@ -79,8 +79,9 @@ $data = $result->fetch_all(MYSQLI_ASSOC);
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
     </tr>
-<?php endforeach ?>                                                                                            
+  <?php endforeach ?>                                                                                            
 </table>
+
 <script src="js/site.js"></script>
 </body>
 </html>
