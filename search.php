@@ -35,52 +35,12 @@
 
       <section class="mb-5">
         <p>Enter the type of club you are looking for. Some example entrys would be: Boxing, Cooking, Chess, etc.</p>
-        <form action = "search.php" method = "GET">
+        <form action = "searchresults.php" method = "POST">
           <label for="search">Search:</label>
-          <input type = "text" id="search" name="query" placeholder="Enter the club you are looking for">
+          <input type = "text" id="search" name="search" placeholder="Enter the club you are looking for">
           <button type ="submit">Enter</button>
         </form>
       </section>
-
-<?php 
-$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
-$result = mysqli_query($con, "SELECT * FROM clubs where club_name = Boxing Club");
-$data = $result->fetch_all(MYSQLI_ASSOC);
-?>
-
-<table border="1">
-  <style>
-    table {
-      width: 50%;
-      height: 300px;
-    }
-    th, td {
-      text-align: center;
-      font-size: 14px;
-      border: solid;
-    }
-    th {
-      background-color: #FFA500;
-    }
-  </style>
-  <tr>
-    <th>Club Name</th>
-    <th>Description</th>
-    <th>Club Email</th>
-    <th>Club Phone</th>
-    <th>Club President</th>
-  </tr>
-
-  <?php foreach($data as $row): ?>
-    <tr>
-      <td class = 'td'><?php echo $row['club_name'] ?></td>
-      <td class = 'td'><?php echo $row['description'] ?></td>
-      <td class = 'td'><?php echo $row['club_email'] ?></td>
-      <td class = 'td'><?php echo $row['club_phone'] ?></td>
-      <td class = 'td'><?php echo $row['club_president'] ?></td>
-    </tr>
-  <?php endforeach ?>                                                                                            
-</table>
 
 <script src="js/site.js"></script>
 </body>
