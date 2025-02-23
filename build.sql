@@ -2,7 +2,7 @@ CREATE TABLE users (
     users_id INT  AUTO_INCREMENT PRIMARY KEY,
     users_name VARCHAR(100) NOT NULL,
     users_email VARCHAR(200) NOT NULL,
-    users_password VARCHAR(20) NOT NULL
+    users_password VARCHAR(200) NOT NULL
 
 );
 
@@ -25,8 +25,10 @@ CREATE TABLE clubs (
     club_name VARCHAR(30),
     description VARCHAR(250),
     club_email VARCHAR(50),
+    club_password VARCHAR(200) NOT NULL,
     club_phone VARCHAR(20) NOT NULL,
     club_president VARCHAR(25)
+    
 );
 
 CREATE TABLE event (

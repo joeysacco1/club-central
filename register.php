@@ -36,8 +36,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-            $club_query = "INSERT INTO clubs (club_name, description, club_email, club_phone, club_president)
-                           VALUES ('$club_name', '$description', '$email', '$club_phone', '$club_president')";
+            $club_query = "INSERT INTO clubs (club_name, description, club_email, club_password, club_phone, club_president)
+               VALUES ('$club_name', '$description', '$email', '$password_hashed', '$club_phone', '$club_president')";
+
             if (mysqli_query($con, $club_query)) {
                 $success_message = "Club account created successfully!";
             } else {
