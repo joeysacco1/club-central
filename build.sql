@@ -2,7 +2,7 @@ CREATE TABLE users (
     users_id INT  AUTO_INCREMENT PRIMARY KEY,
     users_name VARCHAR(100) NOT NULL,
     users_email VARCHAR(200) NOT NULL,
-    users_password VARCHAR(20) NOT NULL
+    users_password VARCHAR(200) NOT NULL
 
 );
 
@@ -25,6 +25,7 @@ CREATE TABLE clubs (
     club_name VARCHAR(30),
     description VARCHAR(250),
     club_email VARCHAR(50),
+    club_password VARCHAR(200) NOT NULL,
     club_phone VARCHAR(20) NOT NULL,
     club_president VARCHAR(25),
     club_category VARCHAR(25)
@@ -61,6 +62,16 @@ CREATE TABLE membership (
     membership_start DATE NOT NULL,
     membership_end DATE
     FOREIGN KEY (users_id) REFERENCES users(users_id)
+);
+
+CREATE TABLE club_applications (
+    application_id INT AUTO_INCREMENT PRIMARY KEY,
+    users_id INT NOT NULL,
+    club_id INT NOT NULL,
+    application_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    application_status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    FOREIGN KEY (users_id) REFERENCES users(users_id),
+    FOREIGN KEY (club_id) REFERENCES clubs(club_id)
 );
 
 INSERT INTO membership (membership_status, membership_start, membership_end)
