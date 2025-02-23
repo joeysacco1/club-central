@@ -26,7 +26,8 @@ CREATE TABLE clubs (
     description VARCHAR(250),
     club_email VARCHAR(50),
     club_phone VARCHAR(20) NOT NULL,
-    club_president VARCHAR(25)
+    club_president VARCHAR(25),
+    club_category VARCHAR(25)
 );
 
 CREATE TABLE event (
@@ -93,7 +94,7 @@ Values ('John Doe', 'johndoe@example.com', 'password123'),
 ('Daniel Garcia', 'danielgarcia@example.com', 'password@123'),
 ('Sophia Martinez', 'sophiamartinez@example.com', 'welcome2025');
 -- interests subject to change as we add more clubs 
-INSERT INTO interests (iterest_names)
+INSERT INTO interests (interest_names)
 Values('Sports'),
 ('Outdoors'),
 ('Academic'),
@@ -117,17 +118,17 @@ Values (1, 2), (1, 5), (1, 7), (1, 3),
 (9, 2), (9, 4), (9, 6),(9, 3),
 (10, 1), (10, 5), (10, 8),(10, 6), (10, 9);
 
-INSERT INTO clubs (club_name, description, club_email, club_phone, club_president) 
-VALUES ("Ski Club", "A club for those who love to ski.", "Skiclub@iu.edu", "6304885757", "John Smith"),
-("Chess Club", "A club for those who love to play chess.", "Chessclub@iu.edu", "6304995858", "Samantha Jones"),
-("Boxing Club", "A club for those who love to box.", "Boxingclub@iu.edu", "6305005959", "George Smith"),
-("Guitar Club", "A club for those who love to play the guitar.", "Guitarclub@iu.edu", "6305116000", "Paul Harold"),
-("Lifting Club", "A club for those who love to lift.", "Liftingclub@iu.edu", "6305126050", "Arnold Piazza"),
-("Math Club", "A club for those who love math.", "Mathclub@iu.edu", "6305226250", "Emma Hurts"),
-("Golf Club", "A club for those who love to golf.", "Golfclub@iu.edu", "6305556757", "Jack Woods"),
-("Cooking Club", "A club for those who love to cook.", "Cookingclub@iu.edu", "6306007000", "Andrew Ramsey"),
-("Art Club", "A club for those who love art.", "Artclub@iu.edu", "6307508000", "Sarah Lisa"),
-("Football Club", "A club for those who love football.", "Footballclub@iu.edu", "6305126111", "Ben Johnson");
+INSERT INTO clubs (club_name, description, club_email, club_phone, club_president, club_category) 
+VALUES ("Ski Club", "A club for those who love to ski.", "Skiclub@iu.edu", "6304885757", "John Smith", "Sports"),
+("Chess Club", "A club for those who love to play chess.", "Chessclub@iu.edu", "6304995858", "Samantha Jones", "Academic"),
+("Boxing Club", "A club for those who love to box.", "Boxingclub@iu.edu", "6305005959", "George Smith", "Fitness"),
+("Guitar Club", "A club for those who love to play the guitar.", "Guitarclub@iu.edu", "6305116000", "Paul Harold", "Music"),
+("Lifting Club", "A club for those who love to lift.", "Liftingclub@iu.edu", "6305126050", "Arnold Piazza", "Fitness"),
+("Math Club", "A club for those who love math.", "Mathclub@iu.edu", "6305226250", "Emma Hurts", "Academic"),
+("Golf Club", "A club for those who love to golf.", "Golfclub@iu.edu", "6305556757", "Jack Woods", "Sports"),
+("Cooking Club", "A club for those who love to cook.", "Cookingclub@iu.edu", "6306007000", "Andrew Ramsey", "Recreational"),
+("Art Club", "A club for those who love art.", "Artclub@iu.edu", "6307508000", "Sarah Lisa", "Art"),
+("Football Club", "A club for those who love football.", "Footballclub@iu.edu", "6305126111", "Ben Johnson", "Sports");
 
 INSERT INTO event (event_name, event_description, event_date, event_location)
 VALUES ("Ski Club Recruitment", "Come learn more about what Ski Club offers.", 2025-03-26, "IMU"),
