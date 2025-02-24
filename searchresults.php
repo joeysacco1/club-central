@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["search"];
 
   $query = "SELECT * FROM clubs WHERE club_name like ?";
-  $stmt = $conn->prepare($sql);
+  $stmt = $conn->prepare($query);
   
   $parameter = "%$searchresults%";
   $stmt->bind_param('s', $parameter);
