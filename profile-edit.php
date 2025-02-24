@@ -70,7 +70,7 @@
     </tr>
         <tr><th>Student or Club</th>
         <td>
-            <input type="text" class="form-control" name="student-or-intrusctor" placeholder="Student or Instructor">
+            <input type="text" class="form-control" name="student-or-intrusctor" placeholder="Student or Club">
         </td>
     </tr>
     </div>
