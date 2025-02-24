@@ -31,26 +31,46 @@
   </div>
 </nav>
  
-      <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
-    <div class="col-4">
+    <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
+        <div class="col-4">
+
       <section class="mb-5">
         <p>Hi {user}!</p>
         <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
-        <a href="profile-edit.php">
-        <button class="mx-auto m-1 btn-sm btn btn-primary">Edit</button>
-        </a>
-        <button class="mx-auto m-1 btn-sm btn btn-warning text-white">Delete</button>
-        <button class="mx-auto m-1 btn-sm btn btn-info text-white">Logout</button>
+        
+            <div class="mb-3">
+                <label for="formFile" class="form-label">Click below to select an image</label>
+                <input class="form-control" type="file" id="formFile">
+
+            </div>
       </section>
+
+        </div>
     </div>
     <div class="col-8">
       <div class="h2">Edit Profile</div>
       <table class="table table-striped"
         <tr><th colspan="2">User Details:</th></tr>
-        <tr><th>Email</th><td>email@email.com</td></tr>
-        <tr><th>First Name</th><td>John</td></tr>
-        <tr><th>Last Name</th><td>Doe</td></tr>
-        <tr><th>Gender</th><td>Male</td></tr>
+        <tr><th>Email</th>
+        <td>
+            <input type="text" class="form-control" name="email" placeholder="Email Address">
+        </td>
+    </tr>
+        <tr><th>First Name</th>
+        <td>
+        <input type="text" class="form-control" name="first-name" placeholder="First Name">
+        </td>
+    </tr>
+        <tr><th>Last Name</th>
+        <td>
+        <input type="text" class="form-control" name="last-name" placeholder="Last Name">
+        </td>
+    </tr>
+        <tr><th>Student or Instructor</th>
+        <td>
+            <input type="text" class="form-control" name="student-or-intrusctor" placeholder="Student or Instructor">
+        </td>
+    </tr>
 
     </div>
 <script src="js/site.js"></script>
