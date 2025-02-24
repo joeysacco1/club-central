@@ -1,0 +1,5 @@
+{
+    "remote.autoForwardPorts": false,
+    "liveServer.settings.ChromeDebuggingAttachment": false,
+    "liveServer.settings.AdvanceCustomBrowserCmdLine": "3306"
+}

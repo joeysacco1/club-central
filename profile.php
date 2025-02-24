@@ -30,14 +30,27 @@
     </div>
   </div>
 </nav>
-  <div class="container mt-5">
-      <h1 class="text-center mb-4">Search</h1>
-
+ 
+      <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
+    <div class="col-4">
       <section class="mb-5">
-        <p>Welcome to your profile!</p>
-        
+        <p>Hi {user}!</p>
+        <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
+        <button class="mx-auto m-1 btn-sm btn btn-primary">Edit</button>
+        <button class="mx-auto m-1 btn-sm btn btn-warning text-white">Delete</button>
+        <button class="mx-auto m-1 btn-sm btn btn-info text-white">Logout</button>
       </section>
+    </div>
+    <div class="col-8">
+      <div class="h2">User Profile</div>
+      <table class="table table-striped"
+        <tr><th colspan="2">User Details:</th></tr>
+        <tr><th>Email</th><td>email@email.com</td></tr>
+        <tr><th>First Name</th><td>John</td></tr>
+        <tr><th>Last Name</th><td>Doe</td></tr>
+        <tr><th>Gender</th><td>Male</td></tr>
 
+    </div>
 <script src="js/site.js"></script>
 </body>
 </html>
