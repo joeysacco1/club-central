@@ -34,10 +34,10 @@
       <h1 class="text-center mb-4">Search</h1>
 
       <section class="mb-5">
-        <p>Enter the type of club you are looking for. Some example entrys would be: Boxing Club, Cooking Club, Chess Club, etc.</p>
+        <p>Enter the name or category of the club you are looking for. Some example entrys would be: Boxing Club, Cooking Club, Sports, Recreational etc.</p>
         <form action = "searchresults.php" method = "POST">
           <label for="search">Search:</label>
-          <input type = "text" name="search" id="search" placeholder="Enter the club you are looking for">
+          <input type = "text" name="search" id="search" placeholder="Search for a club">
           <button type ="submit">Enter</button>
         </form>
       </section>

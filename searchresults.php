@@ -9,7 +9,7 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["search"];
 
-  $query = $con->prepare("SELECT * FROM clubs where SOUNDEX(club_name) = SOUNDEX(?)");
+  $query = $con->prepare("SELECT * FROM clubs where MATCH(club_name) AGAINST(? IN NATURAL LANGUAGE MODE)");
   $query->bind_param("s", $searchresults);
   $query->execute();
   $result = $query->get_result();
@@ -77,6 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <th>Club Email</th>
     <th>Club Phone</th>
     <th>Club President</th>
+    <th>Club Category</th>
   </tr>
 
   <?php while($row = $result->fetch_assoc()) { ?>
