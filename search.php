@@ -18,7 +18,6 @@
     </button>
 
 
-
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
         <a class="nav-link active" aria-current="page" href="index.php">Landing Page</a>
@@ -32,7 +31,6 @@
 </nav>
   <div class="container mt-5">
       <h1 class="text-center mb-4">Search</h1>
-
       <section class="mb-5">
         <p>Enter the name of the club you are looking for.</p>
         <form action = "searchresults.php" method = "POST">
