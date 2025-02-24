@@ -16,7 +16,15 @@
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-
+  <style>
+    .centered {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center:
+    }
+  </style>
 
 
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
@@ -32,8 +40,7 @@
 </nav>
   <div class="container mt-5">
       <h1 class="text-center mb-4">Search</h1>
-
-      <section class="mb-5">
+      <section class="centered">
         <p>Enter the name of the club you are looking for.</p>
         <form action = "searchresults.php" method = "POST">
           <label for="search">Search:</label>
