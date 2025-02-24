@@ -9,10 +9,14 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["search"];
 
-  $query = $con->prepare("SELECT * FROM clubs WHERE club_name like ?");
-  $query->bind_param("s", $searchresults);
-  $query->execute();
-  $result = $query->get_result();
+  $query = "SELECT * FROM clubs WHERE club_name like ?";
+  $stmt = $conn->prepare($sql);
+  
+  $parameter = "%$searchresults%";
+  $stmt->bind_param('s', $parameter);
+
+  $stmt->execute();
+  $result = $stmt->get_result();
 }
 ?>
 
