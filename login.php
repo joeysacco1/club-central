@@ -1,4 +1,128 @@
-<!doctype html>
+
+<?php
+session_start();
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
+
+if (!$con) {
+    die("Connection Failed: " . mysqli_connect_error());
+}
+
+$error_message = "";
+
+// handling the login 
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+    $user_type = $_POST['user_type'];
+
+    if (empty($email) || empty($password) || empty($user_type)) {
+        $error_message = "Please fill in all fields.";
+    } else {
+        $email = mysqli_real_escape_string($con, htmlspecialchars($email));
+
+        if ($user_type === 'club') {
+           // looks only at clubs when toggled 
+            $query = "SELECT * FROM clubs WHERE club_email = '$email'";
+            $result = mysqli_query($con, $query);
+
+            if ($result && mysqli_num_rows($result) == 1) {
+                $club = mysqli_fetch_assoc($result);
+                if (password_verify($password, $club['club_password'])) {
+                    $_SESSION['club_id'] = $club['club_id'];
+                    $_SESSION['club_name'] = $club['club_name'];
+                    header("Location: club_dashboard.php");
+                    //directs you to club specific dashboard 
+                    exit();
+                } else {
+                    $error_message = "Incorrect password for club.";
+                }
+            } else {
+                $error_message = "Club account not found.";
+            }
+        } else {
+            
+            $query = "SELECT * FROM users WHERE users_email = '$email'";
+            $result = mysqli_query($con, $query);
+            //student only login 
+            if ($result && mysqli_num_rows($result) == 1) {
+                $user = mysqli_fetch_assoc($result);
+                if (password_verify($password, $user['users_password'])) {
+                    $_SESSION['users_id'] = $user['users_id'];
+                    $_SESSION['users_name'] = $user['users_name'];
+                    header("Location: student_dashboard.php");
+                    //directs you to student specific dashboard 
+                    exit();
+                } else {
+                    $error_message = "Incorrect password for student.";
+                }
+            } else {
+                $error_message = "Student account not found.";
+            }
+        }
+    }
+}
+
+mysqli_close($con);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h1 class="text-center">Login</h1>
+
+    <?php if (!empty($error_message)): ?>
+        <div class="alert alert-danger"><?= $error_message ?></div>
+    <?php endif; ?>
+
+   <!-- login form   -->
+    <form method="POST">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password:</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="user_type" class="form-label">Login as:</label>
+            <select class="form-select" name="user_type" id="user_type" required>
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="club">Club</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+<!--<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
