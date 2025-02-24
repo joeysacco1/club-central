@@ -1,19 +1,35 @@
+
+
+SET  FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS user_interests;
+DROP TABLE IF EXISTS interests;
+DROP TABLE IF EXISTS membership;
+DROP TABLE IF EXISTS calendar;
+DROP TABLE IF EXISTS rsvp;
+DROP TABLE IF EXISTS event;
+DROP TABLE IF EXISTS club_applications;
+DROP TABLE IF EXISTS clubs;
+DROP TABLE IF EXISTS users;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
 CREATE TABLE users (
     users_id INT  AUTO_INCREMENT PRIMARY KEY,
     users_name VARCHAR(100) NOT NULL,
-    users_email VARCHAR(200) NOT NULL,
-    users_password VARCHAR(200) NOT NULL
+    users_email VARCHAR(200) NOT NULL UNIQUE,
+    users_password VARCHAR(255) NOT NULL
 
 );
 
 CREATE TABLE interests  (
     interests_id INT  AUTO_INCREMENT PRIMARY KEY,
-    interest_names VARCHAR(20) NOT NULL
+    interest_names VARCHAR(50) NOT NULL
 
 );
 --changed original ERD to handle user interests in seperate table 
 CREATE TABLE user_interests (
-    userinterests_id INT AUTO_INCREMENT PRIMARY KeY;
+    userinterests_id INT AUTO_INCREMENT PRIMARY KEY,
     users_id INT NOT NULL, 
     interests_id INT NOT NULL, 
     FOREIGN KEY (users_id) REFERENCES users(users_id), 
@@ -24,8 +40,8 @@ CREATE TABLE clubs (
     club_id INT PRIMARY KEY AUTO_INCREMENT,
     club_name VARCHAR(30),
     description VARCHAR(250),
-    club_email VARCHAR(50),
-    club_password VARCHAR(200) NOT NULL,
+    club_email VARCHAR(50) UNIQUE,
+    club_password VARCHAR(255) NOT NULL,
     club_phone VARCHAR(20) NOT NULL,
     club_president VARCHAR(25),
     club_category VARCHAR(25)
@@ -33,11 +49,12 @@ CREATE TABLE clubs (
 
 CREATE TABLE event (
     event_id INT PRIMARY KEY AUTO_INCREMENT,
-    club_id INT FOREIGN KEY REFERENCES clubs(club_id),
+    club_id INT NOT NULL,
     event_name VARCHAR(20),
     event_description VARCHAR(250),
     event_date DATE,
-    event_location varchar(20)
+    event_location varchar(20),
+    FOREIGN KEY (club_id) REFERENCES clubs(club_id) ON DELETE CASCADE
 );
 
 CREATE TABLE rsvp (
@@ -45,22 +62,23 @@ CREATE TABLE rsvp (
     event_id INT NOT NULL,
     users_id INT NOT NULL,
     rsvp_status VARCHAR(10) NOT NULL,
-    FOREIGN KEY (event_id) REFERENCES event(event_id),
-    FOREIGN KEY (users_id) REFERENCES users(users_id)
+    FOREIGN KEY (event_id) REFERENCES event(event_id) ON DELETE CASCADE,
+    FOREIGN KEY (users_id) REFERENCES users(users_id) ON DELETE CASCADE
 );
 
 CREATE TABLE calendar (
     calendar_id INT PRIMARY KEY AUTO_INCREMENT,
     event_id INT NOT NULL,
     event_datetime DATETIME NOT NULL,
-    FOREIGN KEY (event_id) REFERENCES event(event_id)
+    FOREIGN KEY (event_id) REFERENCES event(event_id) ON DELETE CASCADE
 );
 
 CREATE TABLE membership (
     membership_id INT AUTO_INCREMENT PRIMARY KEY,
     membership_status VARCHAR(50) NOT NULL,
     membership_start DATE NOT NULL,
-    membership_end DATE
+    membership_end DATE,
+    users_id INT NOT NULL,
     FOREIGN KEY (users_id) REFERENCES users(users_id)
 );
 
@@ -70,8 +88,8 @@ CREATE TABLE club_applications (
     club_id INT NOT NULL,
     application_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     application_status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
-    FOREIGN KEY (users_id) REFERENCES users(users_id),
-    FOREIGN KEY (club_id) REFERENCES clubs(club_id)
+    FOREIGN KEY (users_id) REFERENCES users(users_id) ON DELETE CASCADE,
+    FOREIGN KEY (club_id) REFERENCES clubs(club_id) ON DELETE CASCADE
 );
 
 INSERT INTO membership (membership_status, membership_start, membership_end)
@@ -141,17 +159,17 @@ VALUES ("Ski Club", "A club for those who love to ski.", "Skiclub@iu.edu", "6304
 ("Art Club", "A club for those who love art.", "Artclub@iu.edu", "6307508000", "Sarah Lisa", "Art"),
 ("Football Club", "A club for those who love football.", "Footballclub@iu.edu", "6305126111", "Ben Johnson", "Sports");
 
-INSERT INTO event (event_name, event_description, event_date, event_location)
-VALUES ("Ski Club Recruitment", "Come learn more about what Ski Club offers.", 2025-03-26, "IMU"),
-("Chess Club Recruitment", "Come learn more about what Chess Club offers.", 2025-03-10, "Ballantine"),
-("Boxing Club Recruitment", "Come learn more about what Boxing Club offers.", 2025-03-14, "SRSC"),
-("Guitar Club Recruitment", "Come learn more about what Guitar Club offers.", 2025-04-06, "Jacobs"),
-("Lifting Club Recruitment", "Come learn more about what Lifting Club offers.", 2025-03-07, "SRSC"),
-("Math Club Recruitment", "Come learn more about what Math Club offers.", 2025-04-18, "Ballantine"),
-("Golf Club Recruitment", "Come learn more about what Golf Club offers.", 2025-03-29, "Fieldhouse"),
-("Cooking Club Recruitment", "Come learn more about what Cooking Club offers.", 2025-03-04, "Ballantine"),
-("Art Club Recruitment", "Come learn more about what Art Club offers.", 2025-03-18, "IMU"),
-("Football Club Recruitment", "Come learn more about what Football Club offers.", 2025-04-07, "IMU");
+INSERT INTO event (club_id,event_name, event_description, event_date, event_location)
+VALUES (1,"Ski Club Recruitment", "Come learn more about what Ski Club offers.", '2025-03-26', "IMU"),
+(2,"Chess Club Recruitment", "Come learn more about what Chess Club offers.", '2025-03-10', "Ballantine"),
+(3,"Boxing Club Recruitment", "Come learn more about what Boxing Club offers.", '2025-03-14', "SRSC"),
+(4,"Guitar Club Recruitment", "Come learn more about what Guitar Club offers.", '2025-04-06', "Jacobs"),
+(5,"Lifting Club Recruitment", "Come learn more about what Lifting Club offers.", '2025-03-07', "SRSC"),
+(6,"Math Club Recruitment", "Come learn more about what Math Club offers.", '2025-04-18', "Ballantine"),
+(7,"Golf Club Recruitment", "Come learn more about what Golf Club offers.", '2025-03-29', "Fieldhouse"),
+(8,"Cooking Club Recruitment", "Come learn more about what Cooking Club offers.", '2025-03-04', "Ballantine"),
+(9,"Art Club Recruitment", "Come learn more about what Art Club offers.", '2025-03-18', "IMU"),
+(10,"Football Club Recruitment", "Come learn more about what Football Club offers.", '2025-04-07', "IMU");
 
 INSERT INTO rsvp (event_id, users_id, rsvp_status)
 VALUES 
