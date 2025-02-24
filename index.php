@@ -32,7 +32,7 @@
 </nav>
     
  <div class="container mt-5">
-      <h1 class="text-center mb-4">Welcome to CLub Central!</h1>
+      <h1 class="text-center mb-4">Welcome to Club Central!</h1>
 
       <section class="mb-5">
         <h2 class="h4">What is club central?</h2>
