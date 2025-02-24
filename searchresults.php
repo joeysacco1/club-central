@@ -9,10 +9,14 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["search"];
 
-  $query = $con->prepare("SELECT * FROM clubs where club_name = ?");
-  $query->bind_param("s", $searchresults);
-  $query->execute();
-  $result = $query->get_result();
+  $query = "SELECT * FROM clubs WHERE club_name like ?";
+  $stmt = $conn->prepare($sql);
+  
+  $parameter = "%$searchresults%";
+  $stmt->bind_param('s', $parameter);
+
+  $stmt->execute();
+  $result = $stmt->get_result();
 }
 ?>
 
@@ -77,6 +81,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <th>Club Email</th>
     <th>Club Phone</th>
     <th>Club President</th>
+    <th>Club Category</th>
   </tr>
 
   <?php while($row = $result->fetch_assoc()) { ?>
@@ -86,11 +91,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_email'] ?></td>
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
+      <td class = 'td'><?php echo $row['club_category'] ?></td>
     </tr>
   <?php } ?> 
 </table>   
   </section>     
-</div>                                                                                   </table>
+</div>  </table>
 
 <a href="search.php">
   <button>Go Back</button>
