@@ -50,7 +50,7 @@ CREATE TABLE clubs (
 CREATE TABLE event (
     event_id INT PRIMARY KEY AUTO_INCREMENT,
     club_id INT NOT NULL,
-    event_name VARCHAR(20),
+    event_name VARCHAR(100),
     event_description VARCHAR(250),
     event_date DATE,
     event_location varchar(20),
@@ -61,7 +61,7 @@ CREATE TABLE rsvp (
     rsvp_id INT PRIMARY KEY AUTO_INCREMENT,
     event_id INT NOT NULL,
     users_id INT NOT NULL,
-    rsvp_status VARCHAR(10) NOT NULL,
+    rsvp_status VARCHAR(50) NOT NULL,
     FOREIGN KEY (event_id) REFERENCES event(event_id) ON DELETE CASCADE,
     FOREIGN KEY (users_id) REFERENCES users(users_id) ON DELETE CASCADE
 );
@@ -91,25 +91,6 @@ CREATE TABLE club_applications (
     FOREIGN KEY (users_id) REFERENCES users(users_id) ON DELETE CASCADE,
     FOREIGN KEY (club_id) REFERENCES clubs(club_id) ON DELETE CASCADE
 );
-
-INSERT INTO membership (membership_status, membership_start, membership_end)
-VALUES ('Active', '2025-01-01', '2026-01-01'),
-('Inactive', '2024-05-15', '2024-11-15'),
-('Pending', '2025-03-01', NULL),
-('Active', '2025-06-01', '2026-06-01'),
-('Expired', '2023-01-01', '2023-12-31'),
-('Active', '2024-07-01', '2025-07-01'),
-('Inactive', '2023-08-15', '2024-02-15'),
-('Pending', '2025-02-01', NULL),
-('Expired', '2022-05-01', '2022-12-31'),
-('Active', '2024-12-01', '2025-12-01'),
-('Inactive', '2024-03-01', '2024-09-01'),
-('Active', '2025-10-01', '2026-10-01'),
-('Expired', '2023-10-01', '2024-10-01'),
-('Pending', '2025-07-01', NULL),
-('Active', '2025-04-01', '2026-04-01');
-
-
 -- Example data created using generative AI in the users table 
 INSERT INTO users (users_name, users_email, users_password)
 Values ('John Doe', 'johndoe@example.com', 'password123'),
@@ -122,6 +103,26 @@ Values ('John Doe', 'johndoe@example.com', 'password123'),
 ('Laura Taylor', 'laurataylor@example.com', 'letmein321'),
 ('Daniel Garcia', 'danielgarcia@example.com', 'password@123'),
 ('Sophia Martinez', 'sophiamartinez@example.com', 'welcome2025');
+
+INSERT INTO membership (users_id, membership_status, membership_start, membership_end)
+VALUES (1,'Active', '2025-01-01', '2026-01-01'),
+(2,'Inactive', '2024-05-15', '2024-11-15'),
+(3,'Pending', '2025-03-01', NULL),
+(4,'Active', '2025-06-01', '2026-06-01'),
+(5,'Expired', '2023-01-01', '2023-12-31'),
+(6,'Active', '2024-07-01', '2025-07-01'),
+(7,'Inactive', '2023-08-15', '2024-02-15'),
+(8,'Pending', '2025-02-01', NULL),
+(9,'Expired', '2022-05-01', '2022-12-31'),
+(10,'Active', '2024-12-01', '2025-12-01'),
+(6,'Inactive', '2024-03-01', '2024-09-01'),
+(4,'Active', '2025-10-01', '2026-10-01'),
+(3,'Expired', '2023-10-01', '2024-10-01'),
+(8,'Pending', '2025-07-01', NULL),
+(2,'Active', '2025-04-01', '2026-04-01');
+
+
+
 -- interests subject to change as we add more clubs 
 INSERT INTO interests (interest_names)
 Values('Sports'),
@@ -147,17 +148,17 @@ Values (1, 2), (1, 5), (1, 7), (1, 3),
 (9, 2), (9, 4), (9, 6),(9, 3),
 (10, 1), (10, 5), (10, 8),(10, 6), (10, 9);
 
-INSERT INTO clubs (club_name, description, club_email, club_phone, club_president, club_category) 
-VALUES ("Ski Club", "A club for those who love to ski.", "Skiclub@iu.edu", "6304885757", "John Smith", "Sports"),
-("Chess Club", "A club for those who love to play chess.", "Chessclub@iu.edu", "6304995858", "Samantha Jones", "Academic"),
-("Boxing Club", "A club for those who love to box.", "Boxingclub@iu.edu", "6305005959", "George Smith", "Fitness"),
-("Guitar Club", "A club for those who love to play the guitar.", "Guitarclub@iu.edu", "6305116000", "Paul Harold", "Music"),
-("Lifting Club", "A club for those who love to lift.", "Liftingclub@iu.edu", "6305126050", "Arnold Piazza", "Fitness"),
-("Math Club", "A club for those who love math.", "Mathclub@iu.edu", "6305226250", "Emma Hurts", "Academic"),
-("Golf Club", "A club for those who love to golf.", "Golfclub@iu.edu", "6305556757", "Jack Woods", "Sports"),
-("Cooking Club", "A club for those who love to cook.", "Cookingclub@iu.edu", "6306007000", "Andrew Ramsey", "Recreational"),
-("Art Club", "A club for those who love art.", "Artclub@iu.edu", "6307508000", "Sarah Lisa", "Art"),
-("Football Club", "A club for those who love football.", "Footballclub@iu.edu", "6305126111", "Ben Johnson", "Sports");
+INSERT INTO clubs (club_name, description, club_email, club_password, club_phone, club_president, club_category) 
+VALUES ("Ski Club", "A club for those who love to ski.", "Skiclub@iu.edu",'password123', "6304885757", "John Smith", "Sports"),
+("Chess Club", "A club for those who love to play chess.", "Chessclub@iu.edu",'password123', "6304995858", "Samantha Jones", "Academic"),
+("Boxing Club", "A club for those who love to box.", "Boxingclub@iu.edu",'password123', "6305005959", "George Smith", "Fitness"),
+("Guitar Club", "A club for those who love to play the guitar.", "Guitarclub@iu.edu",'password123', "6305116000", "Paul Harold", "Music"),
+("Lifting Club", "A club for those who love to lift.", "Liftingclub@iu.edu",'password123', "6305126050", "Arnold Piazza", "Fitness"),
+("Math Club", "A club for those who love math.", "Mathclub@iu.edu", "6305226250",'password123', "Emma Hurts", "Academic"),
+("Golf Club", "A club for those who love to golf.", "Golfclub@iu.edu", "6305556757",'password123', "Jack Woods", "Sports"),
+("Cooking Club", "A club for those who love to cook.", "Cookingclub@iu.edu",'password123', "6306007000", "Andrew Ramsey", "Recreational"),
+("Art Club", "A club for those who love art.", "Artclub@iu.edu",'password123', "6307508000", "Sarah Lisa", "Art"),
+("Football Club", "A club for those who love football.", "Footballclub@iu.edu",'password123', "6305126111", "Ben Johnson", "Sports");
 
 INSERT INTO event (club_id,event_name, event_description, event_date, event_location)
 VALUES (1,"Ski Club Recruitment", "Come learn more about what Ski Club offers.", '2025-03-26', "IMU"),
