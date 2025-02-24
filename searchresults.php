@@ -9,7 +9,7 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["search"];
 
-  $query = $con->prepare("SELECT * FROM clubs where club_name = ?");
+  $query = $con->prepare("SELECT * FROM clubs where SOUNDEX(club_name) = SOUNDEX(?)");
   $query->bind_param("s", $searchresults);
   $query->execute();
   $result = $query->get_result();
@@ -86,11 +86,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_email'] ?></td>
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
+      <td class = 'td'><?php echo $row['club_category'] ?></td>
     </tr>
   <?php } ?> 
 </table>   
   </section>     
-</div>                                                                                   </table>
+</div>  </table>
 
 <a href="search.php">
   <button>Go Back</button>
