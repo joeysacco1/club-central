@@ -45,7 +45,7 @@ CREATE TABLE clubs (
     club_phone VARCHAR(20) NOT NULL,
     club_president VARCHAR(25),
     club_category VARCHAR(25),
-    FULLTEXT(club_name, category)
+    FULLTEXT(club_name, club_category)
 );
 
 CREATE TABLE event (
