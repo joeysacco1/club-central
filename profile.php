@@ -48,7 +48,7 @@
         <tr><th>Email</th><td>email@email.com</td></tr>
         <tr><th>First Name</th><td>John</td></tr>
         <tr><th>Last Name</th><td>Doe</td></tr>
-        <tr><th>Gender</th><td>Male</td></tr>
+        <tr><th>Student or Club</th><td>Student</td></tr>
 
     </div>
 <script src="js/site.js"></script>
