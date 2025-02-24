@@ -34,7 +34,7 @@
       <h1 class="text-center mb-4">Search</h1>
 
       <section class="mb-5">
-        <p>Are you sure you want to delete your prfile?</p>
+        <p>Are you sure you want to delete your profile?</p>
         
       </section>
 
