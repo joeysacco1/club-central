@@ -60,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class = 'container mt-5'>
   <section class="middle">
-  <h2 class = "text-center mb-4">Here are your recommended clubs based on your interests!</h2>
+  <h2 class = "text-center mb-4">Here are the recommended clubs based on your interests!</h2>
 <table border="1">
   <style>
     table {
