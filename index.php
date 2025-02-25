@@ -35,7 +35,7 @@
       <h1 class="text-center mb-4">Connect. Discover. Belong</h1>
 
       <section class="mb-5">
-        <h2 class="h4">Finding the Right Club for  <span class="highlight">You</span> has never been so easy </h2>
+        <h2 class="h4">Finding the perfect club has never been so easy. </h2>
       </section>
 
       <section class="mb-5">

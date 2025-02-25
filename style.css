@@ -54,6 +54,7 @@ body {
 .btn-primary {
     background-color: #A31D1D; 
     border: none;
+    width: 200px;
 }
 
 
@@ -65,6 +66,7 @@ body {
 .btn-secondary {
     background-color: #D84040; 
     border: none;
+    width: 200px;
 }
 
 .btn-secondary:hover {
