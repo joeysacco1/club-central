@@ -60,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class = 'container mt-5'>
   <section class="middle">
-  <h2 class = "text-center mb-4">Here are your recommended clubs based on your interests!</h2>
+  <h2 class = "text-center mb-4">Here are the recommended clubs based on your interests!</h2>
 <table border="1">
   <style>
     table {
@@ -83,6 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <th>Club Phone</th>
     <th>Club President</th>
     <th>Club Category</th>
+    <th>Add to favorite clubs</th>
   </tr>
 
   <?php while($row = $result->fetch_assoc()) { ?>
@@ -93,6 +94,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
+      <a href="favoriteclubs.php">
+        <td class = 'td'><button name = 'add' type = 'submit' value = <?php $row['club_id'] ?>>Add</button></td>
+      </a>
     </tr>
   <?php } ?> 
 </table>   
