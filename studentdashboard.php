@@ -54,8 +54,8 @@ mysqli_close($con);
         </a>
 
         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-          <li><a class="dropdown-item" href="#">Edit</a></li>
-          <li><a class="dropdown-item" href="#">Delete</a></li>
+          <li><a class="dropdown-item" href="profile-edit.php">Edit</a></li>
+          <li><a class="dropdown-item" href="profile-edit.php">Delete</a></li>
         </ul>
 </div>
   </div>
