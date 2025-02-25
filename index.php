@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Landing Page</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <h1>Welcome</h1>
@@ -31,19 +31,17 @@
   </div>
 </nav>
     
- <div class="container mt-5">
-      <h1 class="text-center mb-4">Welcome to Club Central!</h1>
+ <div class="main-container">
+      <h1 class="text-center mb-4">Connect. Discover. Belong</h1>
 
       <section class="mb-5">
-        <h2 class="h4">What is club central?</h2>
-        <p>Club Central is a website that will offer current solutions for finding, joining, and managing clubs and organizations are difficult to use. </p>
+        <h2 class="h4">Finding the perfect club has never been so easy. </h2>
       </section>
 
       <section class="mb-5">
-        <h2 class="h4">Project Goals</h2>
-        <p>Our goal for this platform is to streamline all aspects of club management into one easy-to-use system. Here anyone from a student to club president can join, view, invite, and do all things CLUB at Indiana University - Bloomington</p>
-      </section>
-   
+      <p>Whether you're a student looking for new experiences or a club ready to grow, Club Central brings <span class="highlight">You</span> and your campus connections to life.</p>
+      <a href="login.php" class="btn btn-primary w-100">Login</a>
+</div>
 <script src="js/site.js"></script>
 </body>
 </html>

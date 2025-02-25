@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Profile</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" />
+
   </head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
@@ -25,19 +27,55 @@
         <a class="nav-link" href="search.php">Search</a>
         <a class="nav-link" href="project.php">About the Project</a>
         <a class="nav-link" href="team.php">About Us</a>
+        <a class="nav-link" href="profile.php">Profile</a>
         
       </div>
     </div>
   </div>
 </nav>
-  <div class="container mt-5">
-      <h1 class="text-center mb-4">Search</h1>
+ 
+    <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
+        <div class="col-4">
 
       <section class="mb-5">
-        <p>Welcome to your profile! What would you like to start editing setting up?</p>
+        <p>Hi {user}!</p>
+        <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
         
+            <div class="mb-3">
+                <label for="formFile" class="form-label">Click below to select an image</label>
+                <input class="form-control" type="file" id="formFile">
+
+            </div>
       </section>
 
+        </div>
+    <div class="col-8">
+      <div class="h2">Edit Profile</div>
+      <table class="table table-striped"
+        <tr><th colspan="2">User Details:</th></tr>
+        <tr><th><i class="bi bi-envelope"></i>Email</th>
+        <td>
+            <input type="text" class="form-control" name="email" placeholder="Email Address">
+        </td>
+    </tr>
+        <tr><th>First Name</th>
+        <td>
+        <input type="text" class="form-control" name="first-name" placeholder="First Name">
+        </td>
+    </tr>
+        <tr><th>Last Name</th>
+        <td>
+        <input type="text" class="form-control" name="last-name" placeholder="Last Name">
+        </td>
+    </tr>
+        <tr><th>Student or Club</th>
+        <td>
+            <input type="text" class="form-control" name="student-or-intrusctor" placeholder="Student or Club">
+        </td>
+    </tr>
+    </div>
+
+    </div>
 <script src="js/site.js"></script>
 </body>
 </html>
