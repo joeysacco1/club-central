@@ -50,9 +50,9 @@
       <section class="mb-5">
         <p>See recommended clubs based on your interests!</p>
         <form action = "recommendedclubs.php" method = "POST">
-          <label><input type="checkbox" name="category" value="Sports">Sports</label><br>
+          <label><input type="checkbox" name="category[]" value="Sports">Sports</label><br>
           <label><input type="checkbox" name="category" value="Outdoors">Outdoors</label><br>
-          <label><input type="checkbox" name="category" value="Academic">Academic</label><br>
+          <label><input type="checkbox" name="category[]" value="Academic">Academic</label><br>
           <label><input type="checkbox" name="category" value="Recreational">Recreational</label><br>
           <label><input type="checkbox" name="category" value="Fitness">Fitness</label><br>
           <label><input type="checkbox" name="category" value="Technology">Technology</label><br>
