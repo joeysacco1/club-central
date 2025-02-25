@@ -42,10 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                        VALUES ('$event_name', '$event_date', '$event_location', '$event_description', '$club_id')";
 
         if (mysqli_query($con, $insert_sql)) {
-            echo "<div class='alert alert-success'>Event added successfully!</div>";
+    header("Location: club_dashboard.php"); // Redirect to club dashboard after event creation
+    exit(); 
         } else {
-            echo "<div class='alert alert-danger'>Error: " . mysqli_error($con) . "</div>";
-        }
+        echo "<div class='alert alert-danger'>Error: " . mysqli_error($con) . "</div>";
+}
     }
 }
 
