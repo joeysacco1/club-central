@@ -83,6 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <th>Club Phone</th>
     <th>Club President</th>
     <th>Club Category</th>
+    <th>Add to favorite clubs</th>
   </tr>
 
   <?php while($row = $result->fetch_assoc()) { ?>
@@ -93,6 +94,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
+      <a href="favoriteclubs.php">
+        <td class = 'td'><button class="radio">+</button></td>
+      </a>
     </tr>
   <?php } ?> 
 </table>   
