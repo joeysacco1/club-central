@@ -96,7 +96,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
       <a href="favoriteclubs.php">
-        <td class = 'td'><button class="radio">+</button></td>
+        <td class = 'td'><button>Add</button></td>
       </a>
     </tr>
   <?php } ?> 
