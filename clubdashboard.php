@@ -111,6 +111,7 @@ mysqli_close($con);
 
             <!-- My Events Tab -->
             <div class="tab-pane fade" id="my-events">
+                <h3>My Events</h3>
                 <?php if (mysqli_num_rows($my_events_result) > 0): ?>
                     <ul class="list-group">
                         <?php while ($event = mysqli_fetch_assoc($my_events_result)): ?>
@@ -120,15 +121,11 @@ mysqli_close($con);
                             </li>
                         <?php endwhile; ?>
                     </ul>
-                <?php else: ?>
-                    <p>No events created yet.</p>
-                    <a href="event_creation.php" class="btn btn-primary">Create Event</a>
-                <?php endif; ?>
+                    <?php endif; ?>
+                    <div class="text-center mt-3">
+                <a href="event_creation.php" class="btn btn-primary">Add Event</a>
             </div>
-        </div>
-
-        <div class="text-center mt-4">
-            <a href="logout.php" class="btn btn-secondary">Logout</a>
+            </div>
         </div>
     </div>
 
