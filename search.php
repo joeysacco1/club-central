@@ -43,7 +43,7 @@
       </section>
     </div>
   <br>
-  <h2 class = "text-center mb-5">Or</h2>
+  <h2 class = "text-center mb-4">Or</h2>
 
   <div class="container mt-5">
       <h1 class="text-center mb-4">Recommend</h1>
