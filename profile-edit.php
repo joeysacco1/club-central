@@ -70,11 +70,6 @@
         <input type="text" class="form-control" name="last-name" placeholder="Last Name">
         </td>
     </tr>
-        <tr><th>Student or Club</th>
-        <td>
-            <input type="text" class="form-control" name="student-or-intrusctor" placeholder="Student or Club">
-        </td>
-    </tr>
     </div>
 
     </div>
