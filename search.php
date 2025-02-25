@@ -41,6 +41,7 @@
           <button type ="submit">Enter</button>
         </form>
       </section>
+    </div>
 
   <div class="container mt-5">
       <h1 class="text-center mb-4">Recommend</h1>
