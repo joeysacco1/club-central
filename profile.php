@@ -6,6 +6,8 @@
     <title>Profile</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" />
+
   </head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
@@ -18,8 +20,7 @@
     </button>
 
 
-
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
         <a class="nav-link active" aria-current="page" href="index.php">Landing Page</a>
         <a class="nav-link" href="search.php">Search</a>
@@ -31,26 +32,29 @@
   </div>
 </nav>
  
-      <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
+  <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
     <div class="col-4">
       <section class="mb-5">
         <p>Hi {user}!</p>
         <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
+        <a href="profile-edit.php">
         <button class="mx-auto m-1 btn-sm btn btn-primary">Edit</button>
+        </a>
         <button class="mx-auto m-1 btn-sm btn btn-warning text-white">Delete</button>
         <button class="mx-auto m-1 btn-sm btn btn-info text-white">Logout</button>
       </section>
     </div>
     <div class="col-8">
       <div class="h2">User Profile</div>
-      <table class="table table-striped"
+        <table class="table table-striped"
         <tr><th colspan="2">User Details:</th></tr>
-        <tr><th>Email</th><td>email@email.com</td></tr>
-        <tr><th>First Name</th><td>John</td></tr>
-        <tr><th>Last Name</th><td>Doe</td></tr>
-        <tr><th>Student or Club</th><td>Student</td></tr>
-
+        <tr><th><i class="bi bi-envelope"></i>Email</th><td>email@email.com</td></tr>
+        <tr><th><i class="bi bi-person-cirlce"></i>First Name</th><td>John</td></tr>
+        <tr><th><i class="bi bi-person-sqaure"></i>Last Name</th><td>Doe</td></tr>
+        <tr><th><i class=""></i>Student or Club</th><td>Student</td></tr>
+        
     </div>
+  </div>
 <script src="js/site.js"></script>
 </body>
 </html>
