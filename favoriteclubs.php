@@ -7,9 +7,9 @@ if (!$con) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $searchresults = $_POST["category"];
+  $searchresults = $_POST["add"];
 
-  $query = "SELECT * FROM clubs WHERE club_name like ?";
+  $query = "SELECT * FROM clubs WHERE club_id like ?";
   $stmt = $con->prepare($query);
   
   $parameter = "%$searchresults%";
@@ -93,6 +93,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
+      <a href="deletefavoriteclubs.php">
+        <td class = 'td'><button name = 'delete' type = 'submit' value = <?php $row['club_id'] ?>>Delete</button></td>
+      </a>
     </tr>
   <?php } ?> 
 </table>   
