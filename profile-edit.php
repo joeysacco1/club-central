@@ -71,7 +71,7 @@ $conn->close();
 <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
     <div class="col-4">
         <section class="mb-5">
-            <p>Hi <?php echo $users_name; ?>!</p>
+            <p>Hi <?php echo $name; ?>!</p>
             <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
             <div class="mb-3">
                 <label for="formFile" class="form-label">Click below to select an image</label>
@@ -88,7 +88,7 @@ $conn->close();
             <tr><th colspan="2">User Details:</th></tr>
             <tr><th><i class="bi bi-envelope"></i>Email</th>
                 <td>
-                    <input type="text" class="form-control" name="email" value="<?php echo $users_email; ?>" placeholder="Email Address">
+                    <input type="text" class="form-control" name="email" value="<?php echo $email; ?>" placeholder="Email Address">
                 </td>
             </tr>
             <tr><th>First Name</th>
