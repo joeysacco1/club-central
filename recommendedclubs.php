@@ -12,10 +12,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $query = "SELECT * FROM clubs WHERE club_category like ?";
   $stmt = $con->prepare($query);
   
-  foreach ($searchresults as $searchresult) {
-    $stmt->bind_param("s", $searchresult);
-    $stmt->execute();
-}
+  $parameter = "%$searchresults%";
+  $stmt->bind_param('s', $parameter);
+
+  $stmt->execute();
+  $result = $stmt->get_result();
 }
 ?>
 
