@@ -41,6 +41,17 @@
           <button type ="submit">Enter</button>
         </form>
       </section>
+    </div>
+  <br>
+  <h2 class = "text-center mb-4">Or</h2>
+
+  <div class="container mt-5">
+      <h1 class="text-center mb-4">Recommend</h1>
+      <section class="mb-5">
+        <p>See recommended clubs based on your interests!</p>
+        <form action = "recommendedclubs.php" method = "POST">
+        </form>
+      </section>
 
 <script src="js/site.js"></script>
 </body>
