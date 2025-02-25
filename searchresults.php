@@ -94,6 +94,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
+      <a href="favoriteclubs.php">
+        <button class="mx-auto m-1 btn-sm btn btn-primary">Favorite</button>
+      </a>
     </tr>
   <?php } ?> 
 </table>   
