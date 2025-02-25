@@ -6,3 +6,7 @@ session_unset();
 session_destroy();
 
 //Need to add message for a few seconds then redirect to index.php
+
+header("Location: login.php"); 
+exit();
+?>
