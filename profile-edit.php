@@ -30,6 +30,7 @@ if ($result->num_rows > 0) {
 }
 $conn->close();
 ?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -66,42 +67,36 @@ $conn->close();
   </div>
 </nav>
  
-    <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
-        <div class="col-4">
 
-      <section class="mb-5">
-        <p>Hi {user}!</p>
-        <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
-        
+<div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
+    <div class="col-4">
+        <section class="mb-5">
+            <p>Hi <?php echo $users_name; ?>!</p>
+            <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
             <div class="mb-3">
                 <label for="formFile" class="form-label">Click below to select an image</label>
                 <input class="form-control" type="file" id="formFile">
                 <a href="profile.php">
                 <button class="mx-auto m-1 btn-sm btn btn-primary">Confirm</button>
-        </a>
+                </a>
             </div>
-      </section>
-
-        </div>
+        </section>
+    </div>
     <div class="col-8">
-      <div class="h2">Edit Profile</div>
-      <table class="table table-striped"
-        <tr><th colspan="2">User Details:</th></tr>
-        <tr><th><i class="bi bi-envelope"></i>Email</th>
-        <td>
-            <input type="text" class="form-control" name="email" placeholder="Email Address">
-        </td>
-    </tr>
-        <tr><th>First Name</th>
-        <td>
-        <input type="text" class="form-control" name="first-name" placeholder="First Name">
-        </td>
-    </tr>
-        <tr><th>Last Name</th>
-        <td>
-        <input type="text" class="form-control" name="last-name" placeholder="Last Name">
-        </td>
-    </tr>
+        <div class="h2">Edit Profile</div>
+        <table class="table table-striped">
+            <tr><th colspan="2">User Details:</th></tr>
+            <tr><th><i class="bi bi-envelope"></i>Email</th>
+                <td>
+                    <input type="text" class="form-control" name="email" value="<?php echo $users_email; ?>" placeholder="Email Address">
+                </td>
+            </tr>
+            <tr><th>First Name</th>
+        <td><input type="text" class="form-control" name="first-name" placeholder="First Name" value="<?php echo $name; ?>"></td>
+      </tr>
+      <tr><th>Last Name</th>
+        <td><input type="text" class="form-control" name="last-name" placeholder="Last Name" value="<?php echo $name; ?>"></td> <!-- Assuming last name is also stored separately -->
+      </tr>
     </div>
 
     </div>
