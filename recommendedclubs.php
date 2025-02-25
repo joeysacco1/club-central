@@ -7,9 +7,9 @@ if (!$con) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $searchresults = $_POST["search"];
+  $searchresults = $_POST["category"];
 
-  $query = "SELECT * FROM clubs WHERE club_name like ?";
+  $query = "SELECT * FROM clubs WHERE club_category like ?";
   $stmt = $con->prepare($query);
   
   $parameter = "%$searchresults%";
