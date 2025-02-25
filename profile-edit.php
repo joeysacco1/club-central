@@ -44,7 +44,9 @@
             <div class="mb-3">
                 <label for="formFile" class="form-label">Click below to select an image</label>
                 <input class="form-control" type="file" id="formFile">
-
+                <a href="profile.php">
+                <button class="mx-auto m-1 btn-sm btn btn-primary">Confirm</button>
+        </a>
             </div>
       </section>
 
