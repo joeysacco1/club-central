@@ -60,6 +60,7 @@
           <label><input type="checkbox" name="category" value="Music">Music</label><br>
           <label><input type="checkbox" name="category" value="Drama">Drama</label><br>
           <label><input type="checkbox" name="category" value="Gaming">Gaming</label><br>
+          <button type="submit">Submit</button>
         </form>
       </section>
 
