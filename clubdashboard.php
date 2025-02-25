@@ -47,6 +47,18 @@ mysqli_close($con);
    </div>
     
 <!-- addded user icon, edit, delete to nav bar -->
+   <div class="dropdown ms-auto">
+        <a href="#" class="btn btn-secondary dropdown-toggle" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-person-circle"></i> <!-- Bootstrap User Icon -->
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+          <li><a class="dropdown-item" href="profile-edit.php">Edit</a></li>
+          <li><a class="dropdown-item" href="profile-edit.php">Delete</a></li>
+        </ul>
+</div>
+  </div>
+</nav>
 
     <div class="container mt-4">
         <h1 class="text-center">Welcome, <?php echo htmlspecialchars($club_name); ?>!</h1>
