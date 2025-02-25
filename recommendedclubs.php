@@ -1,3 +1,26 @@
+<?php
+
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
+
+if (!$con) {
+  die("Connection failed: " . mysqli_connect_error());
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  $searchresults = $_POST["search"];
+
+  $query = "SELECT * FROM clubs WHERE club_name like ?";
+  $stmt = $con->prepare($query);
+  
+  $parameter = "%$searchresults%";
+  $stmt->bind_param('s', $parameter);
+
+  $stmt->execute();
+  $result = $stmt->get_result();
+}
+?>
+
+
 <!doctype html>
 <html lang="en">
   <head>
