@@ -1,3 +1,35 @@
+<?php
+$servername = "localhost";
+$username = "username";
+$password = "password";
+$dbname = "database";
+
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
+if (!$con) {
+    die("Connection Failed: " . mysqli_connect_error());
+}
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$user_id = $_SESSION['user_id']; // Assuming you have the user ID stored in a session
+
+$sql = "SELECT users_email, users_name FROM users WHERE users_id = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0) {
+    $row = $result->fetch_assoc();
+    $email = $row['users_email'];
+    $name = $row['users_name'];
+} else {
+    echo "No user found.";
+}
+$conn->close();
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -44,7 +76,9 @@
             <div class="mb-3">
                 <label for="formFile" class="form-label">Click below to select an image</label>
                 <input class="form-control" type="file" id="formFile">
-
+                <a href="profile.php">
+                <button class="mx-auto m-1 btn-sm btn btn-primary">Confirm</button>
+        </a>
             </div>
       </section>
 
@@ -66,11 +100,6 @@
         <tr><th>Last Name</th>
         <td>
         <input type="text" class="form-control" name="last-name" placeholder="Last Name">
-        </td>
-    </tr>
-        <tr><th>Student or Club</th>
-        <td>
-            <input type="text" class="form-control" name="student-or-intrusctor" placeholder="Student or Club">
         </td>
     </tr>
     </div>
