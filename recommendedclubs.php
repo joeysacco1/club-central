@@ -99,6 +99,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   </section>     
 </div>  </table>
 
+<a href="search.php">
+  <button>Go Back</button>
+</a>
+
 </body>
 </html>
 
