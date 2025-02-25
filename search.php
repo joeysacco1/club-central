@@ -42,7 +42,7 @@
         </form>
       </section>
     </div>
-    
+  <br>
   <h2 class = "text-center mb-5">Or</h2>
 
   <div class="container mt-5">
