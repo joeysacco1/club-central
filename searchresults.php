@@ -74,7 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       border: solid;
   }
     th {
-      background-color: lightslategrey;
+      background-color: white;
     }
   </style>
   <tr>

@@ -50,7 +50,7 @@
       border: solid;
   }
     th {
-      background-color: lightslategrey;
+      background-color: white;
     }
   </style>
   <tr>
