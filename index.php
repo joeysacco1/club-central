@@ -40,7 +40,7 @@
 
       <section class="mb-5">
       <p>Whether you're a student looking for new experiences or a club ready to grow, Club Central brings <span class="highlight">You</span> and your campus connections to life.</p>
-      <a href="login.php" class="btn btn-primary w-100">Login</a>
+      <a href="login.php" class="btn btn-primary<a href="login.php" class="btn btn-primary w-100">Login</a>">Login</a>
 </div>
 <script src="js/site.js"></script>
 </body>
