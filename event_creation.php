@@ -1,4 +1,5 @@
 <?php
+session_start();
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
@@ -8,23 +9,33 @@ if (!$con) {
     die("Connection Failed: " . mysqli_connect_error());
 }
 
-// Fetch clubs for dropdown
-$clubs_query = "SELECT club_id, club_name FROM clubs";
-$clubs_result = mysqli_query($con, $clubs_query);
-
-if (!$clubs_result) {
-    echo "<div class='alert alert-danger'>Error fetching clubs: " . mysqli_error($con) . "</div>";
+if (!isset($_SESSION['club_id'])) {
+    header("Location: login.php");
+    exit();
 }
+
+$club_id = $_SESSION['club_id']; // Get club ID from session
+
+// Fetch the club name for display
+$club_name = "Unknown Club"; // Default value
+$club_query = "SELECT club_name FROM clubs WHERE club_id = '$club_id'";
+$club_result = mysqli_query($con, $club_query);
+
+if ($club_result && mysqli_num_rows($club_result) > 0) {
+    $club_data = mysqli_fetch_assoc($club_result);
+    $club_name = htmlspecialchars($club_data['club_name']);
+}
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event_name = trim($_POST['event_name']);
     $event_date = trim($_POST['event_date']);
     $event_location = trim($_POST['event_location']);
     $event_description = trim($_POST['event_description']);
-    $club_id = $_POST['club_id'];  // currently manually pick club id 
+    $club_id = $_SESSION['club_id'];
 
-    if (empty($event_name) || empty($event_date) || empty($event_location)) {
-        echo "<div class='alert alert-danger'>Please fill in all tHe required fields.</div>";
+    if (empty($event_name) || empty($event_date) || empty($event_location) || empty($event_description)) {
+        echo "<div class='alert alert-danger'>Please fill in all required fields.</div>";
     }
 // data validation and cleaning 
     if (!empty($event_name) && !empty($event_date) && !empty($event_location)) {
@@ -36,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $event_description = mysqli_real_escape_string($con, htmlspecialchars($event_description));
 
-        $club_id = mysqli_real_escape_string($con, htmlspecialchars($club_id));
+        
 
         $insert_sql = "INSERT INTO event (event_name, event_date, event_location, event_description, club_id) 
                        VALUES ('$event_name', '$event_date', '$event_location', '$event_description', '$club_id')";
@@ -86,24 +97,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <textarea class="form-control" id="event_description" name="event_description" rows="3" required></textarea>
             </div>
 
-            <!-- temporary club dropdown until clubs  is established  -->
             <div class="mb-3">
-                <label for="club_id" class="form-label">Select Your Club</label>
-                <select class="form-select" id="club_id" name="club_id" required>
-                    <option value="">Select a club</option>
-                    <?php 
-                    if (mysqli_num_rows($clubs_result) > 0) {
-                        while ($club = mysqli_fetch_assoc($clubs_result)): ?>
-                            <option value="<?php echo $club['club_id']; ?>">
-                                <?php echo htmlspecialchars($club['club_name']); ?>
-                            </option>
-                        <?php endwhile;
-                    } else {
-                        echo "<option value='' disabled>No clubs found</option>";
-                    }
-                    ?>
-                </select>
-            </div>
+    <label class="form-label">Club:</label>
+    <input type="text" class="form-control" value="<?= $club_name ?>" disabled>
+    <input type="hidden" name="club_id" value="<?= htmlspecialchars($club_id) ?>">
+</div>
 
             <!-- Submit Button -->
             <button type="submit" class="btn btn-primary">Add Event</button>
