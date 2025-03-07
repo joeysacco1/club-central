@@ -18,6 +18,35 @@ $clubs_result = mysqli_query($con, "SELECT * FROM clubs");
 $events_result = mysqli_query($con, "SELECT e.*, c.club_name FROM event e JOIN clubs c ON e.club_id = c.club_id");
 $my_events_result = mysqli_query($con, "SELECT * FROM event WHERE club_id = '$club_id'");
 
+
+//delete events 
+if (isset($_GET['delete'])) {
+    $delete_id = $_GET['delete'];
+    $delete_sql = "DELETE FROM event WHERE event_id = '$delete_id' AND club_id = '$club_id'";
+    mysqli_query($con, $delete_sql);
+    header("Location: clubdashboard.php");
+    exit();
+}
+
+
+//edit events
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
+    $event_id = $_POST['event_id'];
+    $event_name = mysqli_real_escape_string($con, $_POST['event_name']);
+    $event_date = mysqli_real_escape_string($con, $_POST['event_date']);
+    $event_location = mysqli_real_escape_string($con, $_POST['event_location']);
+
+
+
+    $update_sql = "UPDATE event SET 
+    event_name='$event_name',
+     event_date='$event_date',
+      event_location='$event_location' 
+        WHERE event_id='$event_id' AND club_id='$club_id'";
+    mysqli_query($con, $update_sql);
+    header("Location: clubdashboard.php");
+    exit();
+}
 mysqli_close($con);
 ?>
 
