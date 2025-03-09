@@ -1,3 +1,47 @@
+<?php
+// Start a session if you're storing user ID in $_SESSION
+session_start();
+
+// Connect to the database
+// Database credentials
+$host = "db.luddy.indiana.edu"; // or "localhost" if connecting locally
+$dbname = "i494f24_team21";
+$username = "i494f24_team21";
+$password = "sorbs3135chary";
+
+
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Database connection failed: " . $e->getMessage());
+}
+
+// Assuming the user ID is stored in $_SESSION
+$users_id = $_SESSION['users_id'] ?? null;
+
+// Fetch the user details
+if ($users_id) {
+  $stmt = $pdo->prepare("SELECT users_name, users_email FROM users WHERE users_id = :users_id");
+  $stmt->execute(['users_id' => $users_id]);
+  $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+  if ($user) {
+      $users_name = $user['users_name'];
+      $users_email = $user['users_email'];
+      $name = explode(" ", $users_name); // Split full name into first and last name
+      $first_name = $name[0] ?? ''; // First name
+      $last_name = $name[1] ?? '';  // Last name
+  } else {
+      $users_name = $users_email = $first_name = $last_name = '';
+  }
+} else {
+  $users_name = $users_email = $first_name = $last_name = '';
+}
+?>
+
+
 <!doctype html>
 <html lang="en">
   <head>
