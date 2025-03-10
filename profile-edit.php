@@ -1,35 +1,46 @@
 <?php
-$servername = "localhost";
-$username = "username";
-$password = "password";
-$dbname = "database";
+// Start a session if you're storing user ID in $_SESSION
+session_start();
 
-$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
-if (!$con) {
-    die("Connection Failed: " . mysqli_connect_error());
+// Connect to the database
+// Database credentials
+$host = "db.luddy.indiana.edu"; // or "localhost" if connecting locally
+$dbname = "i494f24_team21";
+$username = "i494f24_team21";
+$password = "sorbs3135chary";
+
+
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Database connection failed: " . $e->getMessage());
 }
 
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+// Assuming the user ID is stored in $_SESSION
+$users_id = $_SESSION['users_id'] ?? null;
 
-$user_id = $_SESSION['user_id']; // Assuming you have the user ID stored in a session
+// Fetch the user details
+if ($users_id) {
+  $stmt = $pdo->prepare("SELECT users_name, users_email FROM users WHERE users_id = :users_id");
+  $stmt->execute(['users_id' => $users_id]);
+  $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-$sql = "SELECT users_email, users_name FROM users WHERE users_id = ?";
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("i", $user_id);
-$stmt->execute();
-$result = $stmt->get_result();
-
-if ($result->num_rows > 0) {
-    $row = $result->fetch_assoc();
-    $email = $row['users_email'];
-    $name = $row['users_name'];
+  if ($user) {
+      $users_name = $user['users_name'];
+      $users_email = $user['users_email'];
+      $name = explode(" ", $users_name); // Split full name into first and last name
+      $first_name = $name[0] ?? ''; // First name
+      $last_name = $name[1] ?? '';  // Last name
+  } else {
+      $users_name = $users_email = $first_name = $last_name = '';
+  }
 } else {
-    echo "No user found.";
+  $users_name = $users_email = $first_name = $last_name = '';
 }
-$conn->close();
 ?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -66,42 +77,41 @@ $conn->close();
   </div>
 </nav>
  
-    <div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
-        <div class="col-4">
 
-      <section class="mb-5">
-        <p>Hi {user}!</p>
-        <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
-        
+<div class="row col-8 border rounded mx-auto mt-5 p-1 shadow-1g">
+    <div class="col-4">
+        <section class="mb-5">
+        <p>Hi <?php echo htmlspecialchars($users_name); ?>!</p>
+            <img src="#" class="img-fluid rounded" style="width: 180px;height:180px;object-fit: cover;">
             <div class="mb-3">
                 <label for="formFile" class="form-label">Click below to select an image</label>
                 <input class="form-control" type="file" id="formFile">
                 <a href="profile.php">
                 <button class="mx-auto m-1 btn-sm btn btn-primary">Confirm</button>
-        </a>
+                </a>
             </div>
-      </section>
-
-        </div>
+        </section>
+    </div>
     <div class="col-8">
-      <div class="h2">Edit Profile</div>
-      <table class="table table-striped"
-        <tr><th colspan="2">User Details:</th></tr>
-        <tr><th><i class="bi bi-envelope"></i>Email</th>
-        <td>
-            <input type="text" class="form-control" name="email" placeholder="Email Address">
-        </td>
-    </tr>
-        <tr><th>First Name</th>
-        <td>
-        <input type="text" class="form-control" name="first-name" placeholder="First Name">
-        </td>
-    </tr>
-        <tr><th>Last Name</th>
-        <td>
-        <input type="text" class="form-control" name="last-name" placeholder="Last Name">
-        </td>
-    </tr>
+        <div class="h2">Edit Profile</div>
+        <table class="table table-striped">
+            <tr><th colspan="2">User Details:</th></tr>
+            <tr><th><i class="bi bi-envelope"></i>Email</th>
+    <td>
+        <input type="text" class="form-control" name="email" value="<?php echo htmlspecialchars($users_email); ?>" placeholder="Email Address">
+    </td>
+</tr>
+<tr><th>First Name</th>
+    <td>
+        <input type="text" class="form-control" name="first-name" placeholder="First Name" value="<?php echo htmlspecialchars($first_name); ?>">
+    </td>
+</tr>
+<tr><th>Last Name</th>
+    <td>
+        <input type="text" class="form-control" name="last-name" placeholder="Last Name" value="<?php echo htmlspecialchars($last_name); ?>">
+    </td>
+</tr>
+
     </div>
 
     </div>

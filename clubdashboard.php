@@ -18,6 +18,35 @@ $clubs_result = mysqli_query($con, "SELECT * FROM clubs");
 $events_result = mysqli_query($con, "SELECT e.*, c.club_name FROM event e JOIN clubs c ON e.club_id = c.club_id");
 $my_events_result = mysqli_query($con, "SELECT * FROM event WHERE club_id = '$club_id'");
 
+
+//delete events 
+if (isset($_GET['delete'])) {
+    $delete_id = $_GET['delete'];
+    $delete_sql = "DELETE FROM event WHERE event_id = '$delete_id' AND club_id = '$club_id'";
+    mysqli_query($con, $delete_sql);
+    header("Location: clubdashboard.php");
+    exit();
+}
+
+
+//edit events
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
+    $event_id = $_POST['event_id'];
+    $event_name = mysqli_real_escape_string($con, $_POST['event_name']);
+    $event_date = mysqli_real_escape_string($con, $_POST['event_date']);
+    $event_location = mysqli_real_escape_string($con, $_POST['event_location']);
+
+
+
+    $update_sql = "UPDATE event SET 
+    event_name='$event_name',
+     event_date='$event_date',
+      event_location='$event_location' 
+        WHERE event_id='$event_id' AND club_id='$club_id'";
+    mysqli_query($con, $update_sql);
+    header("Location: clubdashboard.php");
+    exit();
+}
 mysqli_close($con);
 ?>
 
@@ -55,6 +84,8 @@ mysqli_close($con);
         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
           <li><a class="dropdown-item" href="profile-edit.php">Edit</a></li>
           <li><a class="dropdown-item" href="profile-edit.php">Delete</a></li>
+          <li><a class="dropdown-item" href="logout.php">Logout</a></li>
+
         </ul>
 </div>
   </div>
@@ -109,26 +140,56 @@ mysqli_close($con);
 
             <!-- My Events Tab -->
             <div class="tab-pane fade" id="my-events">
-                <?php if (mysqli_num_rows($my_events_result) > 0): ?>
-                    <ul class="list-group">
-                        <?php while ($event = mysqli_fetch_assoc($my_events_result)): ?>
-                            <li class="list-group-item">
-                                <strong><?php echo htmlspecialchars($event['event_name']); ?></strong><br>
-                                Date: <?php echo htmlspecialchars($event['event_date']); ?> | Location: <?php echo htmlspecialchars($event['event_location']); ?>
-                            </li>
-                        <?php endwhile; ?>
-                    </ul>
+    <h3>My Events</h3>
+    <?php if (mysqli_num_rows($my_events_result) > 0): ?>
+        <ul class="list-group">
+            <?php while ($event = mysqli_fetch_assoc($my_events_result)): ?>
+                <?php if (isset($_GET['edit']) && $_GET['edit'] == $event['event_id']): ?>
+                    <!-- Edit Form for the selected event -->
+                    <form method="POST">
+                        <input type="hidden" name="event_id" value="<?php echo $event['event_id']; ?>">
+                        <li class="list-group-item">
+                            <div class="mb-2">
+                                <label for="event_name" class="form-label">Event Name</label>
+                                <input type="text" class="form-control" name="event_name" value="<?php echo htmlspecialchars($event['event_name']); ?>" required>
+                            </div>
+                            <div class="mb-2">
+                                <label for="event_date" class="form-label">Event Date</label>
+                                <input type="date" class="form-control" name="event_date" value="<?php echo htmlspecialchars($event['event_date']); ?>" required>
+                            </div>
+                            <div class="mb-2">
+                                <label for="event_location" class="form-label">Event Location</label>
+                                <input type="text" class="form-control" name="event_location" value="<?php echo htmlspecialchars($event['event_location']); ?>" required>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <button type="submit" name="update" class="btn btn-success btn-sm">Save Changes</button>
+                                <a href="clubdashboard.php" class="btn btn-secondary btn-sm">Cancel</a>
+                            </div>
+                        </li>
+                    </form>
                 <?php else: ?>
-                    <p>No events created yet.</p>
-                    <a href="event_creation.php" class="btn btn-primary">Create Event</a>
+                    <!-- Normal event view when nothing is being edited / deleted -->
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong><?php echo htmlspecialchars($event['event_name']); ?></strong><br>
+                            Date: <?php echo htmlspecialchars($event['event_date']); ?> | Location: <?php echo htmlspecialchars($event['event_location']); ?>
+                        </div>
+                        <div>
+                            <a href="?edit=<?php echo $event['event_id']; ?>" class="btn btn-primary btn-sm">Edit</a>
+                            <a href="?delete=<?php echo $event['event_id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this event?');">Delete</a>
+                        </div>
+                    </li>
                 <?php endif; ?>
-            </div>
-        </div>
+            <?php endwhile; ?>
+        </ul>
+    <?php else: ?>
+        <p>No events found. Create a new event!</p>
+    <?php endif; ?>
 
-        <div class="text-center mt-4">
-            <a href="logout.php" class="btn btn-secondary">Logout</a>
-        </div>
+    <div class="text-center mt-3">
+        <a href="event_creation.php" class="btn btn-primary">Add Event</a>
     </div>
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
