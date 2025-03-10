@@ -91,6 +91,26 @@ CREATE TABLE club_applications (
     FOREIGN KEY (users_id) REFERENCES users(users_id) ON DELETE CASCADE,
     FOREIGN KEY (club_id) REFERENCES clubs(club_id) ON DELETE CASCADE
 );
+
+CREATE TABLE favoriteclubs (
+    users_id INT NOT NULL,
+    club_id INT NOT NULL,
+    club_name VARCHAR(30),
+    description VARCHAR(250),
+    club_email VARCHAR(50) UNIQUE,
+    club_phone VARCHAR(20) NOT NULL,
+    club_president VARCHAR(25),
+    club_category VARCHAR(25),
+    FOREIGN KEY (users_id) REFERENCES users(users_id) ON DELETE CASCADE,
+    FOREIGN KEY (club_id) REFERENCES clubs(club_id) ON DELETE CASCADE,
+    FOREIGN KEY (club_name) REFERENCES clubs(club_name) ON DELETE CASCADE,
+    FOREIGN KEY (description) REFERENCES clubs(description) ON DELETE CASCADE,
+    FOREIGN KEY (club_email) REFERENCES clubs(club_email) ON DELETE CASCADE,
+    FOREIGN KEY (club_phone) REFERENCES clubs(club_phone) ON DELETE CASCADE,
+    FOREIGN KEY (club_president) REFERENCES clubs(club_president) ON DELETE CASCADE,
+    FOREIGN KEY (club_category) REFERENCES clubs(club_category) ON DELETE CASCADE
+);
+
 -- Example data created using generative AI in the users table 
 INSERT INTO users (users_name, users_email, users_password)
 Values ('John Doe', 'johndoe@example.com', 'password123'),
