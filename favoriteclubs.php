@@ -85,6 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <th>Club Phone</th>
     <th>Club President</th>
     <th>Club Category</th>
+    <th>Delete Club</th>
   </tr>
 
   <?php while($row = $result->fetch_assoc()) { ?>
