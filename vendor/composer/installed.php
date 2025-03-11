@@ -3,7 +3,7 @@
         'name' => 'team21/clubhub',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '94025cf68e722ec123fff799400de3526a31ebf3',
+        'reference' => '870da0a1d150a1950ee40f419a059568cbb538eb',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -199,7 +199,7 @@
         'team21/clubhub' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '94025cf68e722ec123fff799400de3526a31ebf3',
+            'reference' => '870da0a1d150a1950ee40f419a059568cbb538eb',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

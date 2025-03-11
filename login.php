@@ -5,7 +5,7 @@ error_reporting(E_ALL);
 session_start();
 require_once 'vendor/autoload.php'; //  runs the google API client through PHP composer
 
-// used chatgpt for error handling 
+// used chatgpt for error handling -
 if (!file_exists('vendor/autoload.php')) {
     die("Autoload file is missing!");
 } else {
