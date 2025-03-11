@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                                                      
   $user_id = $_SESSION['users_id'];
 
-  $query = "SELECT * from clubs JOIN favoriteclubs on clubs.club_id = favoriteclubs.club_id WHERE clubs.club_id = ? and favoriteclubs.users_id = ?";
+  $query = "SELECT * from clubs JOIN favoriteclubs on clubs.club_id = favoriteclubs.club_id WHERE clubs.club_id = ? AND favoriteclubs.users_id = ?";
   $stmt = $con->prepare($query);
   
   $stmt->bind_param('ii', $club_id, $user_id);
