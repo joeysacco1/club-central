@@ -5,6 +5,12 @@ error_reporting(E_ALL);
 session_start();
 require_once 'vendor/autoload.php'; //  runs the google API client through PHP composer
 
+// used chatgpt for error handling 
+if (!file_exists('vendor/autoload.php')) {
+    die("Autoload file is missing!");
+} else {
+    echo "Autoload is loading fine!";
+}
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
