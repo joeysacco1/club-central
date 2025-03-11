@@ -7,12 +7,14 @@ if (!$con) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $searchresults = $_POST["add"];
+  $club_id = $_POST["add"];
+                                                                     
+  $user_id = $_SESSION['users_id'];
 
-  $query = "SELECT clubs.club_name, club.description FROM favoriteclubs JOIN clubs on favoriteclubs.club_id = clubs.club_id WHERE favoriteclubs.users_id = ?";
+  $query = "SELECT * from clubs JOIN favoriteclubs on clubs.club_id = favoriteclubs.club_id WHERE clubs.club_id = ? and favoriteclubs.users_id = ?";
   $stmt = $con->prepare($query);
   
-  $stmt->bind_param('i', $searchresults);
+  $stmt->bind_param('ii', $club_id, $user_id);
 
   $stmt->execute();
   $result = $stmt->get_result();
