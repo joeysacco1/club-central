@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     } elseif (password_verify($password, $club['club_password'])) {
                         $_SESSION['club_id'] = $club['club_id'];
                         $_SESSION['club_name'] = $club['club_name'];
-                        header("Location: club_dashboard.php");
+                        header("Location: clubdashboard.php");
                         exit();
                     } else {
                         $error_message = "Incorrect password for club.";
@@ -84,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     } elseif (password_verify($password, $user['users_password'])) {
                         $_SESSION['users_id'] = $user['users_id'];
                         $_SESSION['users_name'] = $user['users_name'];
-                        header("Location: student_dashboard.php");
+                        header("Location: studentdashboard.php");
                         exit();
                     } else {
                         $error_message = "Incorrect password for student.";
