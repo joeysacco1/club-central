@@ -45,10 +45,6 @@ class ComposerStaticInitb56f9b6c795e8f1bb12f96927a618daa
         array (
             'Firebase\\JWT\\' => 13,
         ),
-        'A' => 
-        array (
-            'App\\' => 4,
-        ),
     );
 
     public static $prefixDirsPsr4 = array (
@@ -108,10 +104,6 @@ class ComposerStaticInitb56f9b6c795e8f1bb12f96927a618daa
         'Firebase\\JWT\\' => 
         array (
             0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
-        ),
-        'App\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/src',
         ),
     );
 
