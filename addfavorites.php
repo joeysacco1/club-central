@@ -15,7 +15,6 @@ $query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
 $stmt = $con->prepare($query);
 $stmt->bind_param("ii", $club_id, $users_id);
 
-$stmt->execute();
 
 header("Location: favoriteclubs.php");
 }
