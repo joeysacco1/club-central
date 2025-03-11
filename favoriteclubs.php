@@ -9,7 +9,7 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $club_id = $_POST["add"];
                                                                      
-  $user_id = $_SESSION['users_id'];
+  $user_id = $_SESSION['user_id'];
 
   $query = "SELECT * from clubs JOIN favoriteclubs on clubs.club_id = favoriteclubs.club_id WHERE clubs.club_id = ? AND favoriteclubs.users_id = ?";
   $stmt = $con->prepare($query);
