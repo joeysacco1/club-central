@@ -8,13 +8,13 @@ if (!$con) {
 }
 
 
-if (!isset($_SESSION['user_id'])) {
+if (!isset($_SESSION['users_id'])) {
     header("Location: index.php");
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $club_id = $_POST['add'];
-    $users_id = $_SESSION['user_id'];
+    $users_id = $_SESSION['users_id'];
 
     $query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
     $stmt = $con->prepare($query);
