@@ -1,8 +1,16 @@
-
 <?php
-session_start();
-error_reporting(E_ALL);
 ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+session_start();
+require_once 'vendor/autoload.php'; //  runs the google API client through PHP composer
+
+// used chatgpt for error handling 
+if (!file_exists('vendor/autoload.php')) {
+    die("Autoload file is missing!");
+} else {
+    echo "Autoload is loading fine!";
+}
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
@@ -10,6 +18,21 @@ if (!$con) {
     die("Connection Failed: " . mysqli_connect_error());
 }
 
+
+// Google Client Setup
+$clientID = '662519343619-9drff989r4eqfjgjsveu837ut2de5360.apps.googleusercontent.com';
+$clientSecret = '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';
+$redirectUri = 'https://cgi.luddy.indiana.edu/~team21/google-callback.php';
+
+
+$client = new Google_Client();
+$client->setClientId($clientID);
+$client->setClientSecret($clientSecret);
+$client->setRedirectUri($redirectUri);
+$client->addScope('email');
+$client->addScope('profile');
+
+$google_login_url = $client->createAuthUrl();
 $error_message = "";
 
 // handling the login 
@@ -28,45 +51,53 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $query = "SELECT * FROM clubs WHERE club_email = '$email'";
             $result = mysqli_query($con, $query);
 
-            if ($result && mysqli_num_rows($result) == 1) {
-                $club = mysqli_fetch_assoc($result);
-                if (password_verify($password, $club['club_password'])) {
-                    $_SESSION['club_id'] = $club['club_id'];
-                    $_SESSION['club_name'] = $club['club_name'];
-                    header("Location: clubdashboard.php");
-                    //directs you to club specific dashboard 
-                    exit();
+
+                
+                if ($result && mysqli_num_rows($result) == 1) {
+                    $club = mysqli_fetch_assoc($result);
+                    //checks database for a password, if null confirms its a google login
+                    if (empty($club['club_password'])) {
+                        $error_message = "This club account was made with Google. Please use Google Sign-In.";
+    
+                    } elseif (password_verify($password, $club['club_password'])) {
+                        $_SESSION['club_id'] = $club['club_id'];
+                        $_SESSION['club_name'] = $club['club_name'];
+                        header("Location: club_dashboard.php");
+                        exit();
+                    } else {
+                        $error_message = "Incorrect password for club.";
+                    }
                 } else {
-                    $error_message = "Incorrect password for club.";
+                    $error_message = "Club account not found.";
                 }
             } else {
-                $error_message = "Club account not found.";
-            }
-        } else {
-            
-            $query = "SELECT * FROM users WHERE users_email = '$email'";
-            $result = mysqli_query($con, $query);
-            //student only login 
-            if ($result && mysqli_num_rows($result) == 1) {
-                $user = mysqli_fetch_assoc($result);
-                if (password_verify($password, $user['users_password'])) {
-                    $_SESSION['users_id'] = $user['users_id'];
-                    $_SESSION['users_name'] = $user['users_name'];
-                    header("Location: studentdashboard.php");
-                    //directs you to student specific dashboard 
-                    exit();
+                
+                $query = "SELECT * FROM users WHERE users_email = '$email'";
+                $result = mysqli_query($con, $query);
+    
+                if ($result && mysqli_num_rows($result) == 1) {
+                    $user = mysqli_fetch_assoc($result); 
+    
+                    // Prevent manual login 
+                    if (empty($user['users_password'])) {
+                        $error_message = "This student account was registered with Google. Please use Google Sign-In.";
+                    } elseif (password_verify($password, $user['users_password'])) {
+                        $_SESSION['users_id'] = $user['users_id'];
+                        $_SESSION['users_name'] = $user['users_name'];
+                        header("Location: student_dashboard.php");
+                        exit();
+                    } else {
+                        $error_message = "Incorrect password for student.";
+                    }
                 } else {
-                    $error_message = "Incorrect password for student.";
+                    $error_message = "Student account not found.";
                 }
-            } else {
-                $error_message = "Student account not found.";
             }
         }
     }
-}
-
-mysqli_close($con);
-?>
+    
+    mysqli_close($con);
+    ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -107,7 +138,9 @@ mysqli_close($con);
 
         <button type="submit" class="btn btn-primary w-100">Login</button>
     </form>
-
+    <div class="text-center mt-3">
+        <a href="<?= htmlspecialchars($google_login_url) ?>" class="btn btn-danger w-100">Login with Google</a>
+    </div>
     <div class="text-center mt-3">
         <a href="register.php" class="btn btn-secondary w-100">Not a Member? Register Now </a>
     </div>
