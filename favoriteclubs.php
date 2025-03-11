@@ -9,7 +9,7 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["add"];
 
-  $query = "SELECT * FROM clubs WHERE club_id like ?";
+  $query = "INSERT INTO favoriteclubs (club_name) VALUES (?)";
   $stmt = $con->prepare($query);
   
   $parameter = "%$searchresults%";
