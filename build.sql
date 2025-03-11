@@ -94,9 +94,9 @@ CREATE TABLE club_applications (
 
 CREATE TABLE favoriteclubs (
     users_id INT NOT NULL,
-    club_name VARCHAR(30)
+    club_id VARCHAR(30)
     FOREIGN KEY (users_id) REFERENCES users(users_id) ON DELETE CASCADE,
-    FOREIGN KEY (club_name) REFERENCES clubs(club_name) ON DELETE CASCADE
+    FOREIGN KEY (club_id) REFERENCES clubs(club_id) ON DELETE CASCADE
 );
 
 -- Example data created using generative AI in the users table 
