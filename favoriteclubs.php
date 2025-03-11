@@ -9,11 +9,10 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["add"];
 
-  $query = "INSERT INTO favoriteclubs (club_name) VALUES (?)";
+  $query = "SELECT * FROM clubs FROM favoriteclubs JOIN clubs on favoriteclubs.club_id = clubs.club_id WHERE favoriteclubs.user_id = ?";
   $stmt = $con->prepare($query);
   
-  $parameter = "%$searchresults%";
-  $stmt->bind_param('s', $parameter);
+  $stmt->bind_param('i', $searchresults);
 
   $stmt->execute();
   $result = $stmt->get_result();
