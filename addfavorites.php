@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
@@ -9,12 +10,13 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 $club_id = $_POST['add'];
-$users_id = $_SESSION['users_id'];
+$users_id = $_SESSION['user_id'];
 
 $query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
 $stmt = $con->prepare($query);
 $stmt->bind_param("ii", $club_id, $users_id);
 
+$stmt->execute();
 
 header("Location: favoriteclubs.php");
 }
