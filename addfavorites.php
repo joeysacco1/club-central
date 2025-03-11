@@ -12,15 +12,16 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: index.php");
 }
 
-$club_id = $_POST['add'];
-$users_id = $_SESSION['user_id'];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $club_id = $_POST['add'];
+    $users_id = $_SESSION['user_id'];
 
-$query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
-$stmt = $con->prepare($query);
-$stmt->bind_param("ii", $club_id, $users_id);
+    $query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
+    $stmt = $con->prepare($query);
+    $stmt->bind_param("ii", $club_id, $users_id);
 
-$stmt->execute();
+    $stmt->execute();
 
-header("Location: favoriteclubs.php");
-
+    header("Location: favoriteclubs.php");
+}
 ?>
