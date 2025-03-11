@@ -6,7 +6,6 @@ session_start();
 require_once 'vendor/autoload.php'; //  runs the google API client through PHP composer
 
 
-require_once 'vendor/autoload.php';
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
 if (!$con) {
