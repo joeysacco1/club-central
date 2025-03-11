@@ -7,7 +7,10 @@ if (!$con) {
   die("Connection failed: " . mysqli_connect_error());
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+}
 
 $club_id = $_POST['add'];
 $users_id = $_SESSION['user_id'];
@@ -19,5 +22,5 @@ $stmt->bind_param("ii", $club_id, $users_id);
 $stmt->execute();
 
 header("Location: favoriteclubs.php");
-}
+
 ?>
