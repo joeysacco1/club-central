@@ -1,0 +1,18 @@
+<?php
+
+$con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
+
+if (!$con) {
+  die("Connection failed: " . mysqli_connect_error());
+}
+
+$club_id = $_POST['delete'];
+$users_id = $_SESSION['users_id'];
+
+$query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
+$stmt = $con->prepare($query);
+$stmt->bind_param("ii", $club_id, $users_id);
+
+header("Location: favoriteclubs.php");
+
+?>

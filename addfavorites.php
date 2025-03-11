@@ -6,7 +6,7 @@ if (!$con) {
   die("Connection failed: " . mysqli_connect_error());
 }
 
-$club_id = $_POST['club_id'];
+$club_id = $_POST['add'];
 $users_id = $_SESSION['users_id'];
 
 $query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";

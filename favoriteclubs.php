@@ -96,10 +96,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
-      <a href="deletefavoriteclubs.php">
-        <td class = 'td'><button name = 'delete' type = 'submit' value = <?php $row['club_id'] ?>>Delete</button></td>
-      </a>
-    </tr>
+      <form action="deletefavoriteclubs.php" method="POST">
+        <td class = 'td'><button name = 'delete' type = 'submit' value = <?php $row['club_id'] ?>>Add</button></td>
+      </form>
   <?php } ?> 
 </table>   
   </section>     
