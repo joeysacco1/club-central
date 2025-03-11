@@ -1,24 +1,15 @@
 <?php return array(
     'root' => array(
-        'name' => '__root__',
+        'name' => 'team21/clubhub',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '2b1cd7be88f08b92ba1c112ac5f86d16a79f7c1b',
+        'reference' => '94025cf68e722ec123fff799400de3526a31ebf3',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
         'dev' => true,
     ),
     'versions' => array(
-        '__root__' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '2b1cd7be88f08b92ba1c112ac5f86d16a79f7c1b',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../../',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
         'firebase/php-jwt' => array(
             'pretty_version' => 'v6.11.0',
             'version' => '6.11.0.0',
@@ -202,6 +193,15 @@
             'reference' => '74c71c939a79f7d5bf3c1ce9f5ea37ba0114c6f6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/deprecation-contracts',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'team21/clubhub' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '94025cf68e722ec123fff799400de3526a31ebf3',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
             'dev_requirement' => false,
         ),

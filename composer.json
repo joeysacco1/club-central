@@ -1,5 +1,20 @@
 {
+    "name": "team21/clubhub",
+    "description": "Club Hub - A platform for students and clubs to manage events and memberships.",
     "require": {
+        "php": "^8.0",
         "google/apiclient": "^2.18"
-    }
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist"
+    },
+    "license": "proprietary",
+    "minimum-stability": "stable"
 }
+
