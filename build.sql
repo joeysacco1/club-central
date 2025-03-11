@@ -1,5 +1,4 @@
 
-
 SET  FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS user_interests;
@@ -11,6 +10,7 @@ DROP TABLE IF EXISTS event;
 DROP TABLE IF EXISTS club_applications;
 DROP TABLE IF EXISTS clubs;
 DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS favoriteclubs;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
