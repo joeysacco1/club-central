@@ -7,7 +7,7 @@ if (!$con) {
 }
 
 $club_id = $_POST['club_id'];
-$user_id = $_SESSION['users_id'];
+$users_id = $_SESSION['users_id'];
 
 $query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
 $stmt = $con->prepare($query);
