@@ -1,10 +1,11 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 session_start();
 require_once 'vendor/autoload.php'; //  runs the google API client through PHP composer
 
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 require_once 'vendor/autoload.php';
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
