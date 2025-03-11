@@ -7,10 +7,10 @@ if (!$con) {
 }
 
 $club_id = $_POST['club_id'];
-$user_id = $_SESSION['user_id'];
+$user_id = $_SESSION['users_id'];
 
-$query = "INSERT INTO favoriteclubs (club_id, user_id) VALUES (?, ?)";
+$query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
 $stmt = $con->prepare($query);
-$stmt->bind_param("ii", $club_id, $user_id);
+$stmt->bind_param("ii", $club_id, $users_id);
 
 ?>

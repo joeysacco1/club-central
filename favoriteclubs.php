@@ -9,7 +9,7 @@ if (!$con) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $searchresults = $_POST["add"];
 
-  $query = "SELECT clubs.club_name, club.description FROM favoriteclubs JOIN clubs on favoriteclubs.club_id = clubs.club_id WHERE favoriteclubs.user_id = ?";
+  $query = "SELECT clubs.club_name, club.description FROM favoriteclubs JOIN clubs on favoriteclubs.club_id = clubs.club_id WHERE favoriteclubs.users_id = ?";
   $stmt = $con->prepare($query);
   
   $stmt->bind_param('i', $searchresults);
