@@ -150,9 +150,24 @@ mysqli_close($con);
 <script>
 function toggleFields() {
     const userType = document.getElementById("user_type").value;
-    document.getElementById("studentFields").style.display = (userType === "student") ? "block" : "none";
-    document.getElementById("clubFields").style.display = (userType === "club") ? "block" : "none";
+    
+    const studentFields = document.getElementById("studentFields");
+    const clubFields = document.getElementById("clubFields");
+
+    studentFields.style.display = (userType === "student") ? "block" : "none";
+    clubFields.style.display = (userType === "club") ? "block" : "none";
+
+    // Student fields
+    document.getElementById("name").required = (userType === "student");
+
+    // Club fields
+    document.getElementById("club_name").required = (userType === "club");
+    document.getElementById("description").required = (userType === "club");
+    document.getElementById("club_phone").required = (userType === "club");
+    document.getElementById("club_president").required = (userType === "club");
+    document.getElementById("club_category").required = (userType === "club");
 }
+
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
