@@ -191,27 +191,57 @@ mysqli_close($con);
                         </button>
 
                         <!--collapsable sections that showcases all students who rsvp -->
-                        <div id="rsvp_<?php echo $event['event_id']; ?>" class="collapse mt-2">
-                            <ul class="list-group">
-                                <?php 
-                                $event_id = $event['event_id'];
-                                $rsvp_list = mysqli_query($con, 
-                                    "SELECT u.users_name, r.rsvp_status 
-                                     FROM rsvp r 
-                                     JOIN users u ON r.users_id = u.users_id 
-                                     WHERE r.event_id = '$event_id'");
+                        <!-- my Events Accordion -->
+<div class="accordion" id="myEventsAccordion">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="heading_<?php echo $event['event_id']; ?>">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapse_<?php echo $event['event_id']; ?>" aria-expanded="false"
+                aria-controls="collapse_<?php echo $event['event_id']; ?>">
+                <strong><?php echo htmlspecialchars($event['event_name']); ?></strong> 
+                - Date: <?php echo htmlspecialchars($event['event_date']); ?> | 
+                Location: <?php echo htmlspecialchars($event['event_location']); ?>
+            </button>
+        </h2>
+        <div id="collapse_<?php echo $event['event_id']; ?>" class="accordion-collapse collapse"
+             aria-labelledby="heading_<?php echo $event['event_id']; ?>" data-bs-parent="#myEventsAccordion">
+            <div class="accordion-body">
+                <!-- Edit & Delete Buttons -->
+                <div class="d-flex justify-content-between">
+                    <a href="?edit=<?php echo $event['event_id']; ?>" class="btn btn-primary btn-sm">Edit</a>
+                    <a href="?delete=<?php echo $event['event_id']; ?>" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to delete this event?');">Delete</a>
+                </div>
 
-                                if (mysqli_num_rows($rsvp_list) > 0): 
-                                    while ($rsvp = mysqli_fetch_assoc($rsvp_list)): ?>
-                                        <li class="list-group-item">
-                                            <?php echo htmlspecialchars($rsvp['users_name']); ?> - <?php echo htmlspecialchars($rsvp['rsvp_status']); ?>
-                                        </li>
-                                    <?php endwhile; 
-                                else: ?>
-                                    <li class="list-group-item">No RSVPs yet.</li>
-                                <?php endif; ?>
-                            </ul>
-                        </div>
+                <hr>
+
+                <!-- RSVP List -->
+                <h5>RSVP List</h5>
+                <ul class="list-group">
+                    <?php 
+                    $event_id = $event['event_id'];
+                    $rsvp_list = mysqli_query($con, 
+                        "SELECT u.users_name, r.rsvp_status 
+                         FROM rsvp r 
+                         JOIN users u ON r.users_id = u.users_id 
+                         WHERE r.event_id = '$event_id'");
+
+                    if (mysqli_num_rows($rsvp_list) > 0): 
+                        while ($rsvp = mysqli_fetch_assoc($rsvp_list)): ?>
+                            <li class="list-group-item">
+                                <?php echo htmlspecialchars($rsvp['users_name']); ?> - 
+                                <?php echo htmlspecialchars($rsvp['rsvp_status']); ?>
+                            </li>
+                        <?php endwhile; 
+                    else: ?>
+                        <li class="list-group-item">No RSVPs yet.</li>
+                    <?php endif; ?>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
                     </li>
                 <?php endif; ?>
             <?php endwhile; ?>
