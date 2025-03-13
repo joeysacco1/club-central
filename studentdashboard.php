@@ -18,7 +18,36 @@ $clubs_result = mysqli_query($con, "SELECT * FROM clubs");
 $events_result = mysqli_query($con, "SELECT e.*, c.club_name FROM event e JOIN clubs c ON e.club_id = c.club_id");
 $rsvp_result = mysqli_query($con, "SELECT e.event_name, e.event_date, e.event_location, r.rsvp_status FROM rsvp r JOIN event e ON r.event_id = e.event_id WHERE r.users_id = '$student_id'");
 // add time when changed in event table 
-mysqli_close($con);
+
+$student_rsvps = [];
+$rsvp_check_query = "SELECT event_id FROM rsvp WHERE users_id = '$student_id'";
+$rsvp_check_result = mysqli_query($con, $rsvp_check_query);
+if ($rsvp_check_result) {
+    while ($row = mysqli_fetch_assoc($rsvp_check_result)) {
+        $student_rsvps[$row['event_id']] = true;
+    }
+}
+
+
+$rsvp_message = ""; // storing messages 
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['rsvp_event'])) {
+    $event_id = $_POST['event_id'];
+
+    // Checking to see if a student has rsvp or not 
+    if (!isset($student_rsvps[$event_id])) {
+        $rsvp_insert = "INSERT INTO rsvp (users_id, event_id, rsvp_status) VALUES ('$student_id', '$event_id', 'going')";
+        if (mysqli_query($con, $rsvp_insert)) {
+            $rsvp_message = "<p class='text-success'>RSVP confirmed!</p>";
+            $student_rsvps[$event_id] = true; 
+        } else {
+            $rsvp_message = "<p class='text-danger'>There was an error submitting this RSVP.</p>";
+        }
+    } else {
+        $rsvp_message = "<p class='text-warning'>You already RSVP’d for this event.</p>";
+    }
+}
+
+mysqli_close($con); 
 ?>
 
 <!DOCTYPE html>
@@ -100,7 +129,15 @@ mysqli_close($con);
                             <li class="list-group-item">
                                 <strong><?php echo htmlspecialchars($event['event_name']); ?></strong> - <?php echo htmlspecialchars($event['club_name']); ?><br>
                                 Date: <?php echo htmlspecialchars($event['event_date']); ?> | Location: <?php echo htmlspecialchars($event['event_location']); ?><br>
-                                <button class="btn btn-secondary">RSVP</button>
+                                <?php if (isset($student_rsvps[$event['event_id']])): ?>
+                                    <button class="btn btn-secondary" disabled>RSVP'd</button>
+                                    <?php else: ?>
+                                    <form method="POST">
+                                         <input type="hidden" name="event_id" value="<?php echo $event['event_id']; ?>">
+                                    <button type="submit" name="rsvp_event" class="btn btn-primary">RSVP</button>
+                                    </form>
+                                    <?php endif; ?>
+
                             </li>
                         <?php endwhile; ?>
                     </ul>
