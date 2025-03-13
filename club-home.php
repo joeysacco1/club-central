@@ -10,6 +10,15 @@ $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary"
 if ($con->connect_error) {
     die("Connection failed: " . $con->connect_error);
 }
+
+session_start();
+if (isset($_SESSION['users_id'])) {
+    $users_id = $_SESSION['users_id'];
+} else {
+    echo "Please log in to apply to clubs.";
+    exit();
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -25,6 +34,11 @@ if ($con->connect_error) {
     $sql = "SELECT club_id, club_name, description, club_email, club_phone, club_president FROM clubs";
     $result = $con->query($sql);
 
+    if (!isset($_SESSION['users_id'])) {
+        echo "Please log in to view clubs.";
+        exit();
+    }
+
     if ($result->num_rows > 0) {
         while($row = $result->fetch_assoc()) {
             echo "<h2>" . $row["club_name"]. "</h2>";
@@ -34,9 +48,18 @@ if ($con->connect_error) {
             echo "<p><strong>President:</strong> " . $row["club_president"]. "</p>";
             echo "<hr>";
         }
-    } else {
-        echo "0 results";
+
+            echo "<form action='apply_to_club.php' method='POST'>";
+            echo "<input type='hidden' name='club_id' value='" . $row["club_id"] . "'>";
+            echo "<input type='hidden' name='users_id' value='" . $_SESSION['users_id'] . "'>"; 
+            echo "<button type='submit'>Apply to Club</button>";
+            echo "</form>";
+            echo "<hr>";
+        }
+         else {
+        echo "No clubs found.";
     }
+    $conn->close();
     ?>
-</body>
+</body> 
 </html>
