@@ -26,6 +26,13 @@ $rsvp_query = mysqli_query($con, "SELECT r.event_id, u.users_name, r.rsvp_status
                                   JOIN event e ON r.event_id = e.event_id
                                   WHERE e.club_id = '$club_id'");
 
+while ($rsvp = mysqli_fetch_assoc($rsvp_query)) {
+    if (!isset($rsvp_data[$rsvp['event_id']])) {
+        $rsvp_data[$rsvp['event_id']] = [];
+    }
+    $rsvp_data[$rsvp['event_id']][] = $rsvp;
+}
+
 //delete events 
 if (isset($_GET['delete'])) {
     $delete_id = $_GET['delete'];
@@ -54,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     header("Location: clubdashboard.php");
     exit();
 }
-mysqli_close($con);
+
 ?>
 
 <!DOCTYPE html>
@@ -62,6 +69,7 @@ mysqli_close($con);
 <head>
     <title>Club Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -258,3 +266,6 @@ mysqli_close($con);
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+<?php
+mysqli_close($con);
+?>
