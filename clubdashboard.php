@@ -214,12 +214,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
         <div id="collapse_<?php echo $event['event_id']; ?>" class="accordion-collapse collapse"
              aria-labelledby="heading_<?php echo $event['event_id']; ?>" data-bs-parent="#myEventsAccordion">
             <div class="accordion-body">
-                <!-- Edit & Delete Buttons -->
-                <div class="d-flex justify-content-between">
-                    <a href="?edit=<?php echo $event['event_id']; ?>" class="btn btn-primary btn-sm">Edit</a>
-                    <a href="?delete=<?php echo $event['event_id']; ?>" class="btn btn-danger btn-sm"
-                       onclick="return confirm('Are you sure you want to delete this event?');">Delete</a>
-                </div>
+                
 
                 <hr>
 
