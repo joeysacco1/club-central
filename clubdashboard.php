@@ -18,6 +18,13 @@ $clubs_result = mysqli_query($con, "SELECT * FROM clubs");
 $events_result = mysqli_query($con, "SELECT e.*, c.club_name FROM event e JOIN clubs c ON e.club_id = c.club_id");
 $my_events_result = mysqli_query($con, "SELECT * FROM event WHERE club_id = '$club_id'");
 
+//fetching students that have rsvp to specific events 
+$rsvp_data = [];
+$rsvp_query = mysqli_query($con, "SELECT r.event_id, u.users_name, r.rsvp_status 
+                                  FROM rsvp r 
+                                  JOIN users u ON r.users_id = u.users_id 
+                                  JOIN event e ON r.event_id = e.event_id
+                                  WHERE e.club_id = '$club_id'");
 
 //delete events 
 if (isset($_GET['delete'])) {
@@ -177,6 +184,33 @@ mysqli_close($con);
                         <div>
                             <a href="?edit=<?php echo $event['event_id']; ?>" class="btn btn-primary btn-sm">Edit</a>
                             <a href="?delete=<?php echo $event['event_id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this event?');">Delete</a>
+                        </div>
+                        <!-- rsvp button -->
+                        <button class="btn btn-info btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#rsvp_<?php echo $event['event_id']; ?>">
+                            View RSVPs
+                        </button>
+
+                        <!--collapsable sections that showcases all students who rsvp -->
+                        <div id="rsvp_<?php echo $event['event_id']; ?>" class="collapse mt-2">
+                            <ul class="list-group">
+                                <?php 
+                                $event_id = $event['event_id'];
+                                $rsvp_list = mysqli_query($con, 
+                                    "SELECT u.users_name, r.rsvp_status 
+                                     FROM rsvp r 
+                                     JOIN users u ON r.users_id = u.users_id 
+                                     WHERE r.event_id = '$event_id'");
+
+                                if (mysqli_num_rows($rsvp_list) > 0): 
+                                    while ($rsvp = mysqli_fetch_assoc($rsvp_list)): ?>
+                                        <li class="list-group-item">
+                                            <?php echo htmlspecialchars($rsvp['users_name']); ?> - <?php echo htmlspecialchars($rsvp['rsvp_status']); ?>
+                                        </li>
+                                    <?php endwhile; 
+                                else: ?>
+                                    <li class="list-group-item">No RSVPs yet.</li>
+                                <?php endif; ?>
+                            </ul>
                         </div>
                     </li>
                 <?php endif; ?>
