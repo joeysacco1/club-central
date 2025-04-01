@@ -3,14 +3,14 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 session_start();
-require_once 'vendor/autoload.php'; //  runs the google API client through PHP composer
+//require_once 'vendor/autoload.php'; //  runs the google API client through PHP composer
 
-// used chatgpt for error handling 
-if (!file_exists('vendor/autoload.php')) {
-    die("Autoload file is missing!");
-} else {
-    echo "Autoload is loading fine!";
-}
+// // used chatgpt for error handling -
+// if (!file_exists('vendor/autoload.php')) {
+//     die("Autoload file is missing!");
+// } else {
+//     echo "Autoload is loading fine!";
+// }
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
@@ -25,14 +25,14 @@ $clientSecret = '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';
 $redirectUri = 'https://cgi.luddy.indiana.edu/~team21/google-callback.php';
 
 
-$client = new Google_Client();
-$client->setClientId($clientID);
-$client->setClientSecret($clientSecret);
-$client->setRedirectUri($redirectUri);
-$client->addScope('email');
-$client->addScope('profile');
+// $client = new Google_Client();
+// $client->setClientId($clientID);
+// $client->setClientSecret($clientSecret);
+// $client->setRedirectUri($redirectUri);
+// $client->addScope('email');
+// $client->addScope('profile');
 
-$google_login_url = $client->createAuthUrl();
+// $google_login_url = $client->createAuthUrl();
 $error_message = "";
 
 // handling the login 
@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     } elseif (password_verify($password, $club['club_password'])) {
                         $_SESSION['club_id'] = $club['club_id'];
                         $_SESSION['club_name'] = $club['club_name'];
-                        header("Location: club_dashboard.php");
+                        header("Location: clubdashboard.php");
                         exit();
                     } else {
                         $error_message = "Incorrect password for club.";
@@ -84,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     } elseif (password_verify($password, $user['users_password'])) {
                         $_SESSION['users_id'] = $user['users_id'];
                         $_SESSION['users_name'] = $user['users_name'];
-                        header("Location: student_dashboard.php");
+                        header("Location: studentdashboard.php");
                         exit();
                     } else {
                         $error_message = "Incorrect password for student.";
@@ -138,9 +138,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <button type="submit" class="btn btn-primary w-100">Login</button>
     </form>
-    <div class="text-center mt-3">
-        <a href="<?= htmlspecialchars($google_login_url) ?>" class="btn btn-danger w-100">Login with Google</a>
-    </div>
     <div class="text-center mt-3">
         <a href="register.php" class="btn btn-secondary w-100">Not a Member? Register Now </a>
     </div>
