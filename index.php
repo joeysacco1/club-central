@@ -129,7 +129,7 @@
             <a href="login.php" class="btn btn-primary btn-lg mt-3">Get Started Today</a>
         </div>
     </section>
-</div>
+
 <script src="js/site.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
