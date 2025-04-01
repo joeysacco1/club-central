@@ -4,18 +4,22 @@
 .hero-wrapper {
     position: relative;
     height: 100vh;
-    width: 100%;
+    width: 100vh;
     overflow: hidden;
-    padding-top: 76px; /* makes sure to not be in the navbar */
+    padding-top: 76px;
+    margin: 0;
+     /* makes sure to not be in the navbar */
 }
 
 .lottie-container {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
+    width: 100vw;
     height: 100vh;
     overflow: hidden;
+    margin: 0;
+    padding: 0;
   }
   
 
