@@ -10,6 +10,7 @@ if (!$con) {
 
 if (!isset($_SESSION['users_id'])) {
     header("Location: index.php");
+    exit();
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -19,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $query = "INSERT INTO favoriteclubs (club_id, users_id) VALUES (?, ?)";
     $stmt = $con->prepare($query);
     $stmt->bind_param("ii", $club_id, $users_id);
-
+    
     $stmt->execute();
 
     header("Location: favoriteclubs.php");
