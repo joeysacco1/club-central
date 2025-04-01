@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $query = "INSERT INTO favoriteclubs (users_id, club_id) VALUES (?, ?)";
     $stmt = $con->prepare($query);
-    $stmt->bind_param("ii", $club_id, $users_id);
+    $stmt->bind_param("ii", $users_id, $club_id);
     
     $stmt->execute();
 
