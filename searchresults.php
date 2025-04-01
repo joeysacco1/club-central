@@ -96,9 +96,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
-      <form action="addfavorites.php" method="POST">
-        <td class = 'td'><button name = 'add' type = 'submit' value = <?php $row['club_id'] ?>>Add</button></td>
-      </form>
+      <td class="td">
+        <form action="addfavorites.php" method="POST">
+          <input type = "hidden" name="add" value = "<?php echo $row['club_id']; ?>">
+          <button type="submit">Add</button>
+        </form>
+      </td>
     </tr>
   <?php } ?> 
 </table>   
