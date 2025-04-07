@@ -94,9 +94,12 @@ $result = $stmt->get_result();
       <td class = 'td'><?php echo $row['club_phone'] ?></td>
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
-      <form action="deletefavoriteclubs.php" method="POST">
-        <td class = 'td'><button name = 'delete' type = 'submit' value = <?php $row['club_id'] ?>>Add</button></td>
-      </form>
+      <td class="td">
+        <form action="deletefavoriteclubs.php" method="POST">
+          <input type = "hidden" name="delete" value = "<?php echo intval($row['club_id']); ?>">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
   <?php } ?> 
 </table>   
   </section>     
