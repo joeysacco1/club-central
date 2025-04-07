@@ -26,9 +26,6 @@ if (!isset($_POST['add'])) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $club_id = intval($_POST['add']);
     $users_id = intval($_SESSION['users_id']);
-    
-    var_dump($club_id);
-    exit();
 
     $query = "INSERT INTO favoriteclubs (users_id, club_id) VALUES (?, ?)";
     $stmt = $con->prepare($query);
