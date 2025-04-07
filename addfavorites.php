@@ -1,6 +1,7 @@
 <?php
 session_start();
 
+
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
 
 if (!$con) {
@@ -13,6 +14,11 @@ if (!isset($_SESSION['users_id'])) {
     exit();
 }
 
+if (!isset($_POST['add'])) {
+  header("Location: index.php");
+  exit();
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $club_id = intval($_POST['add']);
     $users_id = intval($_SESSION['users_id']);
@@ -22,6 +28,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->bind_param("ii", $users_id, $club_id);
     
     $stmt->execute();
+
+    if ($stmt->error) {
+      die("Execute failed: " . $stmt->error);
+    }
 
     header("Location: favoriteclubs.php");
 }
