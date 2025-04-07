@@ -51,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <a class="nav-link" href="project.php">About the Project</a>
         <a class="nav-link" href="team.php">About Us</a>
 
-        
+    
       </div>
     </div>
   </div>
