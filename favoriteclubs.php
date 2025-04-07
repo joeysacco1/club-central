@@ -15,7 +15,6 @@ $stmt->bind_param('i', $_SESSION['users_id']);
 $stmt->execute();
 $result = $stmt->get_result();
 
-
 ?>
 
 

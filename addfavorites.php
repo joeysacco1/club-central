@@ -27,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $club_id = intval($_POST['add']);
     $users_id = intval($_SESSION['users_id']);
 
-    $query = "INSERT INTO favoriteclubs (users_id, club_id) VALUES (?, ?)";
+    $query = "INSERT INTO favoriteclubs (users_id, club_id) VALUES (?, ?) ON DUPLICATE KEY UPDATE club_id = club_id";
     $stmt = $con->prepare($query);
     $stmt->bind_param("ii", $users_id, $club_id);
     
