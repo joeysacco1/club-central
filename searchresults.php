@@ -98,6 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <td class = 'td'><?php echo $row['club_president'] ?></td>
       <td class = 'td'><?php echo $row['club_category'] ?></td>
       <td class="td">
+        <?php var_dump($row['club_id']); ?>
         <form action="addfavorites.php" method="POST">
           <input type = "hidden" name="add" value = "<?php echo intval($row['club_id']); ?>">
           <button type="submit">Add</button>
