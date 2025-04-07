@@ -12,10 +12,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                                                      
   $user_id = $_SESSION['users_id'];
 
-  $query = "SELECT * from clubs JOIN favoriteclubs on clubs.club_id = favoriteclubs.club_id WHERE clubs.club_id = ? AND favoriteclubs.users_id = ?";
+  $query = "SELECT clubs.club_id, clubs.club_name, clubs.description, clubs.club_email, clubs.club_phone, clubs.club_president, clubs.club_category FROM clubs JOIN favoriteclubs ON clubs.club_id = favoriteclubs.club_id WHERE favoriteclubs.users_id = ?";
   $stmt = $con->prepare($query);
   
-  $stmt->bind_param('ii', $club_id, $user_id);
+  $stmt->bind_param('i', $_SESSION['users_id']);
 
   $stmt->execute();
   $result = $stmt->get_result();
@@ -114,4 +114,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </body>
 </html>
 
-<?php $conn->close(); ?>
+<?php $con->close(); ?>
