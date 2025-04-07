@@ -27,6 +27,9 @@
               <a class="nav-link active" href="index.php">Home</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="clubdashboard.php">Club Home</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="search.php">Search</a>
             </li>
             <li class="nav-item">
