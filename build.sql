@@ -94,7 +94,8 @@ CREATE TABLE club_applications (
 
 CREATE TABLE favoriteclubs (
     users_id INT NOT NULL,
-    club_id INT,
+    club_id INT NOT NULL,
+    PRIMARY KEY (users_id, club_id),
     FOREIGN KEY (users_id) REFERENCES users(users_id),
     FOREIGN KEY (club_id) REFERENCES clubs(club_id)
 );
