@@ -1,0 +1,17 @@
+<?php
+require_once 'google-api-php-client/src/Google_Client.php';
+require_once 'google-api-php-client/src/contrib/Google_Oauth2Service.php';
+
+session_start();
+
+$client = new Google_Client();
+$client->setClientId('662519343619-9drff989r4eqfjgjsveu837ut2de5360.apps.googleusercontent.com');
+$client->setClientSecret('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');
+$client->setRedirectUri('https://cgi.luddy.indiana.edu/~team21/googlecallback.php'); // Update path if needed
+$client->addScope("email");
+$client->addScope("profile");
+
+$auth_url = $client->createAuthUrl();
+header('Location: ' . filter_var($auth_url, FILTER_SANITIZE_URL));
+exit();
+?>

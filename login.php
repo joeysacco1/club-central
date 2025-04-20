@@ -138,6 +138,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <button type="submit" class="btn btn-primary w-100">Login</button>
     </form>
+    <a href="googlelogin.php">
+    <img src="https://developers.google.com/identity/images/btn_google_signin_light_normal_web.png" alt="Sign in with Google">
+</a>
+
     <div class="text-center mt-3">
         <a href="register.php" class="btn btn-secondary w-100">Not a Member? Register Now </a>
     </div>
