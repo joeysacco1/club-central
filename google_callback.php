@@ -10,7 +10,7 @@ if (!$con) {
 $client = new Google_Client();
 $client->setClientId('662519343619-9drff989r4eqfjgjsveu837ut2de5360.apps.googleusercontent.com');
 $client->setClientSecret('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');
-$client->setRedirectUri('https://cgi.luddy.indiana.edu/~team21/googlecallback.php');
+$client->setRedirectUri('https://cgi.luddy.indiana.edu/~team21/google_callback.php');
 
 if (isset($_GET['code'])) {
     $token = $client->fetchAccessTokenWithAuthCode($_GET['code']);
