@@ -1,5 +1,7 @@
 <?php
-require_once 'google-api-php-client/vendor/autoload.php';
+require_once 'google-api-php-client/src/Google_Client.php';
+require_once 'google-api-php-client/src/contrib/Google_Oauth2Service.php';
+
 session_start();
 
 $con = mysqli_connect("db.luddy.indiana.edu", "i494f24_team21", "sorbs3135chary", "i494f24_team21");
