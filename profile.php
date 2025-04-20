@@ -41,8 +41,33 @@ if ($users_id) {
 }
 
 
+<h2>Your Clubs</h2>
 
-?>
+
+$sql = "SELECT c.club_id, c.club_name, c.description 
+        FROM clubs c
+        JOIN membership m ON c.club_id = m.club_id
+        WHERE m.users_id = ? AND m.active = TRUE";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $userId);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0): ?>
+    <ul class="user-clubs">
+        <?php while ($club = $result->fetch_assoc()): ?>
+            <li>
+                <h3><?= htmlspecialchars($club['club_name']) ?></h3>
+                <p><?= htmlspecialchars($club['description']) ?></p>
+                <a href="club.php?id=<?= $club['club_id'] ?>">View Club</a>
+            </li>
+        <?php endwhile; ?>
+    </ul>
+<?php else: ?>
+    <p>You haven't joined any clubs yet.</p>
+<?php endif; ?>
+
+
 
 
 <!doctype html>

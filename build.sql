@@ -207,6 +207,15 @@ VALUES
 (9, '2025-03-18 17:00:00'), 
 (10, '2025-04-07 09:00:00');
 
+CREATE TABLE user_clubs (
+    user_club_id INT AUTO_INCREMENT PRIMARY KEY,
+    users_id INT NOT NULL,
+    club_id INT NOT NULL,
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (users_id) REFERENCES users(users_id),
+    FOREIGN KEY (club_id) REFERENCES clubs(club_id),
+    UNIQUE KEY unique_membership (users_id, club_id)
+);
 
   
 
