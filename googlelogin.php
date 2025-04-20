@@ -2,8 +2,8 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-require_once 'google-api-php-client/src/Google_Client.php';
-require_once 'google-api-php-client/src/contrib/Google_Oauth2Service.php';
+require_once '../google-api-php-client/src/Google_Client.php';
+require_once '../google-api-php-client/src/contrib/Google_Oauth2Service.php';
 
 session_start();
 
