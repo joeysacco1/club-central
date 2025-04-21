@@ -8,6 +8,8 @@
     overflow: hidden;
     padding-top: 76px;
     margin: 0;
+    padding-top: 76px;
+    background: linear-gradient(to bottom, #FAFAFA 0%, #ffffff 60%);
      /* makes sure to not be in the navbar */
 }
 
