@@ -194,9 +194,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                             <a href="?delete=<?php echo $event['event_id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this event?');">Delete</a>
                         </div>
                         <!-- rsvp button -->
-                        <button class="btn btn-info btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#rsvp_<?php echo $event['event_id']; ?>">
+                        <!-- <button class="btn btn-info btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#rsvp_<?php echo $event['event_id']; ?>">
                             View RSVPs
-                        </button>
+                        </button> -->
 
                         <!--collapsable sections that showcases all students who rsvp -->
                         <!-- my Events Accordion -->
