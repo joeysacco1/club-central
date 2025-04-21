@@ -169,10 +169,10 @@ mysqli_close($con);
                 <?php else: ?>
                     <p>No RSVP'd events.</p>
                 <?php endif; ?>
-                    <div class="tab-pane fade" id="calendar-tab-pane" role="tabpanel" aria-labelledby="calendar-tab" tabindex="0">
+                </div>
+                <div class="tab-pane fade" id="calendar-tab-pane" role="tabpanel" aria-labelledby="calendar-tab" tabindex="0">
                     <div id='calendar'></div>
                 </div>
-            </div>
         </div>
     </div>
     <script>
