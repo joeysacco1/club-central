@@ -75,6 +75,7 @@ mysqli_close($con);
         <a class="nav-link active" aria-current="page" href="index.php">Landing Page</a>
         <a class="nav-link" href="search.php">Search</a>
         <a class="nav-link" href="favoriteclubs.php">Favorite Clubs</a>
+        <a class="nav-link" href="club-listing.php">Clubs Listing</a>
         <a class="nav-link" href="project.php">About the Project</a>
         <a class="nav-link" href="team.php">About Us</a>  
    </div>
