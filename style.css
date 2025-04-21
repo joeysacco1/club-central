@@ -126,3 +126,14 @@ input:focus, select:focus {
     color: white;
     border: none;
 }
+
+.fc-event {
+    background-color: #A31D1D !important;
+    border-color: #A31D1D !important;
+  }
+  
+  
+  .fc-event-title {
+    color: #fff !important;
+  }
+  
