@@ -63,7 +63,7 @@ mysqli_close($con);
 
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">Club Central</a>
+    <a class="navbar-brand" href="index.php">Club Central</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -75,9 +75,7 @@ mysqli_close($con);
         <a class="nav-link active" aria-current="page" href="index.php">Landing Page</a>
         <a class="nav-link" href="search.php">Search</a>
         <a class="nav-link" href="favoriteclubs.php">Favorite Clubs</a>
-        <a class="nav-link" href="club-listing.php">Clubs Listing</a>
-        <a class="nav-link" href="project.php">About the Project</a>
-        <a class="nav-link" href="team.php">About Us</a>  
+        <a class="nav-link" href="club-listing.php">Clubs Listing</a> 
    </div>
     
 <!-- addded user icon, edit, delete to nav bar -->
