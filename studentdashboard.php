@@ -107,6 +107,12 @@ mysqli_close($con);
             <li class="nav-item">
                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#rsvp">My RSVPs</button>
             </li>
+            <li class="nav-item">
+    <button class="nav-link" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar-tab-pane" type="button" role="tab" aria-controls="calendar-tab-pane" aria-selected="false">
+        My Calendar
+    </button>
+</li>
+
         </ul>
 <!-- tabbing to appropriate data, may to change to individual pages at some point -->
         <div class="tab-content mt-3">
