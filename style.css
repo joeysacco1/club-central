@@ -1,125 +1,117 @@
+
 body {
-    background-color: #FAFAFA;
+    background-color:#fff7f8; /* Main background Color  */
     font-family: Arial, sans-serif;
-    color: #333;
+    color: #990000; /* Primary text color, some buttons as well  */
     margin: 0;
     padding: 0;
 }
 
 
+
 .navbar {
-    background-color: #A31D1D;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #990000; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-brand, .nav-link {
-    color: #fff !important;
-    font-weight: 500;
+    color: #990000 !important; /* secondary color for some text as needed  */
 }
 
 .nav-link:hover {
-    color: #F8F2DE !important;
+    color: #D84040 !important; /* Secondary button color, hover  */
 }
-
 
 .main-container {
     text-align: center;
     padding: 80px 20px;
-    background-color: #FAFAFA;
+    background-color: #ECDCBF; 
 }
 
 .main-container h1 {
     font-size: 3rem;
     font-weight: bold;
-    color: #A31D1D;
+    color: #333;
     margin-bottom: 20px;
 }
-
 .main-container .highlight {
-    color: #D84040;
+    color: #990000; 
 }
+
 
 .main-container h2 {
     font-size: 1.8rem;
-    color: #A31D1D;
+    color: #990000;
     margin-bottom: 10px;
 }
 
+
 .main-container p {
-    font-size: 1.2rem;
-    color: #666;
+    font-size: 1.3rem;
+    color: #555;
     margin-bottom: 30px;
 }
-
-
 .btn-primary {
-    background-color: #A31D1D;
-    color: #fff;
+    background-color: #990000; 
     border: none;
     width: 200px;
-    border-radius: 6px;
 }
 
+
+
 .btn-primary:hover {
-    background-color: #D84040;
+    background-color: #D84040; 
 }
 
 .btn-secondary {
-    background-color: #D84040;
-    color: #fff;
+    background-color: #D84040; 
     border: none;
     width: 200px;
-    border-radius: 6px;
 }
 
 .btn-secondary:hover {
-    background-color: #A31D1D;
+    background-color: #990000; 
 }
 
 
 button[type="submit"] {
-    background-color: #F8F2DE;
-    color: #A31D1D;
-    border: 1px solid #A31D1D;
-    border-radius: 6px;
-    padding: 8px 16px;
+    background-color: #F8F2DE; 
+    color: #990000;
+    border: 1px solid #990000;
 }
 
 button[type="submit"]:hover {
     background-color: #D84040;
-    color: #fff;
+    color: #F8F2DE;
 }
+
 
 
 .container {
-    margin-top: 40px;
-    padding: 30px;
-    background-color: #ffffff;
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #F8F2DE; 
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .card {
-    background-color: #ffffff;
+    background-color: #F8F2DE;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 20px;
 }
 
 
 input[type="text"], input[type="email"], input[type="password"], select {
-    background-color: #F9F9F9;
-    border: 1px solid #CCC;
-    color: #333;
+    background-color: #F8F2DE;
+    border: 1px solid #D84040;
+    color: #990000;
     padding: 10px;
-    border-radius: 6px;
-    width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 10px;
 }
 
 input:focus, select:focus {
-    border-color: #A31D1D;
+    border-color: #990000;
     outline: none;
 }
 
@@ -128,26 +120,22 @@ input:focus, select:focus {
     background-color: #D84040;
     color: white;
     border: none;
-    border-radius: 6px;
-    padding: 10px;
 }
 
 .alert-danger {
-    background-color: #A31D1D;
+    background-color: #990000;
     color: white;
     border: none;
-    border-radius: 6px;
-    padding: 10px;
 }
 
-/* FULLCALENDAR */
 .fc-event {
-    background-color: #A31D1D !important;
-    border-color: #A31D1D !important;
-}
-
-.fc-event-title {
+    background-color: #990000 !important;
+    border-color: #990000 !important;
+  }
+  
+  
+  .fc-event-title {
     color: #fff !important;
-}
+  }
 
   
