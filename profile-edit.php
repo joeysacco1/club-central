@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   ]);
 
   // Redirect to profile.php after saving
-  header("Location: profile.php");
+  header("Location: studentprofile.php");
   exit;
 }
 
