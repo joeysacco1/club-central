@@ -58,8 +58,6 @@ if ($result->num_rows > 0): ?>
         <?php while ($club = $result->fetch_assoc()): ?>
             <li>
                 <h3><?= htmlspecialchars($club['club_name']) ?></h3>
-                <p><?= htmlspecialchars($club['description']) ?></p>
-                <a href="club.php?id=<?= $club['club_id'] ?>">View Club</a>
             </li>
         <?php endwhile; ?>
     </ul>
