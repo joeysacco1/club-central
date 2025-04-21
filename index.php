@@ -24,22 +24,7 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link active" href="index.php">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="clubdashboard.php">Club Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="search.php">Search</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="favoriteclubs.php">Favorite Clubs</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="profile.php">Profile</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="projectS.php">About the Project</a>
+              <a class="nav-link" href="login.php">login</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="team.php">About Us</a>
