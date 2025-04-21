@@ -56,6 +56,8 @@ mysqli_close($con);
     <title>Student Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js'></script>
+</head>
 </head>
 <body>
 
@@ -161,10 +163,43 @@ mysqli_close($con);
                 <?php else: ?>
                     <p>No RSVP'd events.</p>
                 <?php endif; ?>
+                    <div class="tab-pane fade" id="calendar-tab-pane" role="tabpanel" aria-labelledby="calendar-tab" tabindex="0">
+                    <div id='calendar'></div>
+                </div>
             </div>
         </div>
     </div>
+    <script>
+  const events = [
+    <?php
+    if ($rsvp_result && mysqli_num_rows($rsvp_result) > 0) {
+      mysqli_data_seek($rsvp_result, 0);
+      while ($row = mysqli_fetch_assoc($rsvp_result)) {
+        $eventTitle = htmlspecialchars($row['event_name'], ENT_QUOTES);
+        $eventDate = $row['event_date'];
+        echo "{ title: '$eventTitle', start: '$eventDate' },";
+      }
+    }
+    ?>
+  ];
 
+  document.addEventListener('DOMContentLoaded', function () {
+    let initialized = false;
+
+    const tabTrigger = document.getElementById('calendar-tab');
+    tabTrigger.addEventListener('shown.bs.tab', function () {
+      if (!initialized) {
+        const calendarEl = document.getElementById('calendar');
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: 'dayGridMonth',
+          events: events
+        });
+        calendar.render();
+        initialized = true;
+      }
+    });
+  });
+</script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
