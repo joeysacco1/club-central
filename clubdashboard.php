@@ -18,6 +18,14 @@ $clubs_result = mysqli_query($con, "SELECT * FROM clubs");
 $events_result = mysqli_query($con, "SELECT e.*, c.club_name FROM event e JOIN clubs c ON e.club_id = c.club_id");
 $my_events_result = mysqli_query($con, "SELECT * FROM event WHERE club_id = '$club_id'");
 
+
+$members_query = "SELECT u.users_name, u.users_email, m.membership_start
+                  FROM club_applications ca
+                  JOIN users u ON ca.users_id = u.users_id
+                  JOIN membership m ON m.users_id = u.users_id
+                  WHERE ca.club_id = '$club_id' AND ca.application_status = 'approved'";
+$members_result = mysqli_query($con, $members_query);
+
 //fetching students that have rsvp to specific events 
 $rsvp_data = [];
 $rsvp_query = mysqli_query($con, "SELECT r.event_id, u.users_name, r.rsvp_status 
@@ -118,6 +126,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
             <li class="nav-item">
                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#my-events">My Events</button>
             </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#members">My Members</button>
+            </li>
+
         </ul>
 
         <div class="tab-content mt-3">
@@ -254,6 +266,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
 
     <div class="text-center mt-3">
         <a href="event_creation.php" class="btn btn-primary">Add Event</a>
+    </div>
+</div>
+<div class="tab-pane fade" id="members">
+            <h3>My Members</h3>
+            <?php if (mysqli_num_rows($members_result) > 0): ?>
+                <ul class="list-group">
+                    <?php while ($member = mysqli_fetch_assoc($members_result)): ?>
+                        <li class="list-group-item">
+                            <strong><?php echo htmlspecialchars($member['users_name']); ?></strong><br>
+                            Email: <?php echo htmlspecialchars($member['users_email']); ?><br>
+                            Joined: 
+                            <?php 
+                                $date = date_create($member['membership_start']);
+                                echo date_format($date, "F j, Y"); // Formatting date and time 
+                            ?>
+                        </li>
+                    <?php endwhile; ?>
+                </ul>
+            <?php else: ?>
+                <p>No members yet.</p>
+            <?php endif; ?>
+        </div>
     </div>
 </div>
 
