@@ -13,11 +13,7 @@ if (!$con) {
 
 $student_id = $_SESSION['users_id'];
 $student_name = $_SESSION['users_name'];
-// Selecting approprite user specific data 
-$clubs_result = mysqli_query($con, "SELECT * FROM clubs");
-$events_result = mysqli_query($con, "SELECT e.*, c.club_name FROM event e JOIN clubs c ON e.club_id = c.club_id");
-$rsvp_result = mysqli_query($con, "SELECT e.event_name, e.event_date, e.event_location, r.rsvp_status FROM rsvp r JOIN event e ON r.event_id = e.event_id WHERE r.users_id = '$student_id'");
-// add time when changed in event table 
+
 
 $student_rsvps = [];
 $rsvp_check_query = "SELECT event_id FROM rsvp WHERE users_id = '$student_id'";
@@ -27,6 +23,8 @@ if ($rsvp_check_result) {
         $student_rsvps[$row['event_id']] = true;
     }
 }
+
+
 
 
 $rsvp_message = ""; // storing messages 
@@ -46,6 +44,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['rsvp_event'])) {
         $rsvp_message = "<p class='text-warning'>You already RSVP’d for this event.</p>";
     }
 }
+$joined_clubs = [];
+$joined_clubs_query = "SELECT c.club_id FROM club_applications ca
+                       JOIN clubs c ON ca.club_id = c.club_id
+                       WHERE ca.users_id = '$student_id' AND ca.application_status = 'approved'";
+$joined_clubs_result = mysqli_query($con, $joined_clubs_query);
+
+if ($joined_clubs_result) {
+    while ($row = mysqli_fetch_assoc($joined_clubs_result)) {
+        $joined_clubs[$row['club_id']] = true;
+    }
+}
+
+// joining club submission
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['join_club'])) {
+    $club_id = $_POST['club_id'];
+
+    if (!isset($joined_clubs[$club_id])) {
+        $application_insert = "INSERT INTO club_applications (users_id, club_id, application_status) 
+                               VALUES ('$student_id', '$club_id', 'approved')";
+        $membership_insert = "INSERT INTO membership (membership_status, membership_start, users_id) 
+                              VALUES ('active', CURDATE(), '$student_id')";
+
+        if (mysqli_query($con, $application_insert) && mysqli_query($con, $membership_insert)) {
+            $joined_clubs[$club_id] = true;
+        }
+    }
+}
+
+// Selecting approprite user specific data 
+$clubs_result = mysqli_query($con, "SELECT * FROM clubs");
+$events_result = mysqli_query($con, "SELECT e.*, c.club_name FROM event e JOIN clubs c ON e.club_id = c.club_id");
+$rsvp_result = mysqli_query($con, "SELECT e.event_name, e.event_date, e.event_location, r.rsvp_status FROM rsvp r JOIN event e ON r.event_id = e.event_id WHERE r.users_id = '$student_id'");
+// add time when changed in event table 
 
 mysqli_close($con); 
 ?>
@@ -116,19 +147,26 @@ mysqli_close($con);
 <!-- tabbing to appropriate data, may to change to individual pages at some point -->
         <div class="tab-content mt-3">
             <div class="tab-pane fade show active" id="clubs">
-                <?php if (mysqli_num_rows($clubs_result) > 0): ?>
-                    <ul class="list-group">
-                        <?php while ($club = mysqli_fetch_assoc($clubs_result)): ?>
-                            <li class="list-group-item d-flex justify-content-between">
-                                <?php echo htmlspecialchars($club['club_name']); ?>
-                                <button class="btn btn-primary">Join</button>
-                            </li>
-                        <?php endwhile; ?>
-                    </ul>
-                <?php else: ?>
-                    <p>No clubs available.</p>
-                <?php endif; ?>
-            </div>
+            <?php if (mysqli_num_rows($clubs_result) > 0): ?>
+                <ul class="list-group">
+                    <?php while ($club = mysqli_fetch_assoc($clubs_result)): ?>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <?php echo htmlspecialchars($club['club_name']); ?>
+                            <?php if (isset($joined_clubs[$club['club_id']])): ?>
+                                <button class="btn btn-secondary" disabled>Joined</button>
+                            <?php else: ?>
+                                <form method="POST" style="display:inline;">
+                                    <input type="hidden" name="club_id" value="<?php echo $club['club_id']; ?>">
+                                    <button type="submit" name="join_club" class="btn btn-primary">Join</button>
+                                </form>
+                            <?php endif; ?>
+                        </li>
+                    <?php endwhile; ?>
+                </ul>
+            <?php else: ?>
+                <p>No clubs available.</p>
+            <?php endif; ?>
+        </div>
 <!-- all tab information recieved from bootstrap documentation -->
             <div class="tab-pane fade" id="events">
                 <?php if (mysqli_num_rows($events_result) > 0): ?>
