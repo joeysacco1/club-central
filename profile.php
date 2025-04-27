@@ -41,7 +41,7 @@ if ($users_id) {
 }
 
 
-<h2>Your Clubs</h2>
+
 
 
 $sql = "SELECT c.club_id, c.club_name, c.description 
